@@ -1,23 +1,83 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
+import { ArrowDown, ArrowRight, Check, CheckCheck, Clock3, Factory, MapPin, Menu, ShieldCheck, Shirt, Sparkles, Star, Truck, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { categories, quoteSchema, quoteUrl, whatsappUrl } from "@/lib/quote";
+import { openingHours, reviews } from "@/lib/company";
+import hero from "@/assets/uniform-hero.asset.json";
+import business from "@/assets/product-0.asset.json";
+import sports from "@/assets/product-1.asset.json";
+import events from "@/assets/product-2.asset.json";
+import jackets from "@/assets/product-3.asset.json";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({ meta: [
+    { title: "Águia Dourada | Uniformes e Roupas Personalizadas em São José" },
+    { name: "description", content: "Uniformes empresariais, camisetas, dry fit e agasalhos com produção própria em São José, SC. Solicite seu orçamento com a Águia Dourada pelo WhatsApp." },
+    { property: "og:title", content: "Águia Dourada | Uniformes Direto da Fábrica" },
+    { property: "og:description", content: "Qualidade em cada costura. Roupas e uniformes personalizados em São José, SC. Peça seu orçamento pelo WhatsApp." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }), component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+function WhatsAppIcon({ className = "size-5" }: { className?: string }) {
+  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M20.8 11.6a8.8 8.8 0 0 1-13 7.8L3 20.7l1.3-4.6A8.8 8.8 0 1 1 20.8 11.6Z"/><path d="M8.2 7.5c.5-.4 1.2 1.2 1.4 1.7.1.4-.5.8-.6 1.1.4 1.2 1.5 2.3 2.9 2.9.4-.1.7-.9 1.1-.8.5.2 2.1.9 2.2 1.4.1.8-.8 1.5-1.6 1.5-2.4 0-6.7-3.4-6.7-5.7 0-.9.5-1.7 1.3-2.1Z"/></svg>;
+}
+function EagleMark() {
+  return <svg viewBox="0 0 64 64" className="brand-mark" fill="currentColor" aria-hidden="true"><path d="M30 29 5 12l8 19 15 8-7 9 11-4 11 4-7-9 15-8 8-19-25 17 1-10-7-3 3 8z"/><path d="m8 33 20 8-6 7-9-7zm48 0-20 8 6 7 9-7z"/><path d="m29 47 3-1 3 1 4 10-7-4-7 4z"/></svg>;
+}
+function Brand({ footer = false }: { footer?: boolean }) {
+  return <a href="#inicio" className="brand" aria-label="Águia Dourada — Início"><EagleMark/><div><div className="brand-name">Águia Dourada</div><div className="brand-subtitle">Confecções {footer ? "e uniformes" : "& Uniformes"}</div></div></a>;
+}
+const navItems = [{ id: "inicio", label: "Início" }, { id: "produtos", label: "Produtos" }, { id: "galeria", label: "Galeria" }, { id: "depoimentos", label: "Depoimentos" }];
+const products = [
+  { title: categories[0], tag: "Sua marca, bem representada", image: business.url, description: "Polos, camisetas básicas e sociais que vestem sua equipe com profissionalismo." },
+  { title: categories[1], tag: "Performance em movimento", image: sports.url, description: "Leveza e respirabilidade para times, academias e eventos. Personalização em sublimação." },
+  { title: categories[2], tag: "Vista a sua ideia", image: events.url, description: "Camisetas em escala para feiras, ações promocionais, igrejas e momentos especiais." },
+  { title: categories[3], tag: "Conforto em qualquer estação", image: jackets.url, description: "Moletons e corta-ventos personalizados, com conforto e acabamento em cada detalhe." },
+];
+const gallery = [
+  { image: business.url, filter: "Empresariais", alt: "Polos empresariais com bordado", position: "object-center" },
+  { image: sports.url, filter: "Esportivos", alt: "Camisetas esportivas dry fit", position: "object-center" },
+  { image: events.url, filter: "Empresariais", alt: "Camisetas promocionais personalizadas", position: "object-center" },
+  { image: jackets.url, filter: "Empresariais", alt: "Jaquetas e agasalhos personalizados", position: "object-top" },
+  { image: business.url, filter: "Empresariais", alt: "Detalhes do acabamento de polos", position: "object-bottom scale-125" },
+  { image: sports.url, filter: "Esportivos", alt: "Detalhe do tecido esportivo", position: "object-bottom scale-125" },
+];
+
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [filter, setFilter] = useState("Todos");
+  const [form, setForm] = useState({ name: "", phone: "", category: "", quantity: "", notes: "" });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [sent, setSent] = useState(false);
+  function selectCategory(category: string) {
+    setForm((previous) => ({ ...previous, category })); setSent(false);
+    document.getElementById("orcamento")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const result = quoteSchema.safeParse(form);
+    if (!result.success) {
+      const next: Record<string, string> = {};
+      for (const issue of result.error.issues) { const key = String(issue.path[0]); if (!next[key]) next[key] = issue.message; }
+      setErrors(next); setSent(false); return;
+    }
+    setErrors({}); window.open(quoteUrl(result.data), "_blank", "noopener,noreferrer"); setSent(true);
+  }
+  function change(key: keyof typeof form, value: string) { setForm((previous) => ({ ...previous, [key]: value })); setSent(false); setErrors((previous) => ({ ...previous, [key]: "" })); }
+  return <>
+    <header className="site-header"><div className="site-container flex h-full items-center justify-between gap-5"><Brand/><nav className="hidden items-center gap-8 md:flex" aria-label="Navegação principal">{navItems.map((item) => <a key={item.id} className="nav-link" href={`#${item.id}`}>{item.label}</a>)}</nav><Button variant="whatsapp" asChild className="hidden h-10 px-5 text-xs md:inline-flex"><a href="#orcamento"><WhatsAppIcon/>Solicite Orçamento<ArrowRight/></a></Button><Button variant="ghost" size="icon" className="md:hidden" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</Button>{menuOpen && <nav className="mobile-nav" aria-label="Navegação móvel">{navItems.map((item) => <a className="nav-link" key={item.id} href={`#${item.id}`} onClick={() => setMenuOpen(false)}>{item.label}</a>)}<Button variant="whatsapp" asChild><a href="#orcamento" onClick={() => setMenuOpen(false)}>Solicite Orçamento<ArrowRight/></a></Button></nav>}</div></header>
+    <main>
+      <section className="hero" id="inicio"><img src={hero.url} alt="Polos personalizados com bordado dourado e acabamento de qualidade" className="hero-image" fetchPriority="high"/><div className="site-container hero-content"><div className="eyebrow"><span className="eyebrow-line"/>Produção própria · São José, SC</div><h1>Uniformes e Roupas<br className="hidden lg:block"/> Personalizadas<br className="hidden lg:block"/> <span className="text-gold">Direto da Fábrica.</span></h1><p className="hero-description">Produção própria com tecidos de alta durabilidade, acabamento impecável e entrega ágil para empresas, eventos e equipes.</p><Button variant="whatsapp" asChild className="hero-cta"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>Solicite Orçamento pelo WhatsApp<ArrowRight/></a></Button><div className="hero-footnote"><ShieldCheck className="size-3.5"/>Atendimento personalizado. Sem compromisso.</div><div className="hero-stamp"><Shirt className="size-8 text-gold"/><span>Qualidade que você sente.<br/><strong>Identidade que você veste.</strong></span></div></div></section>
+      <section className="benefits" aria-label="Nossos diferenciais"><div className="site-container grid grid-cols-2 md:grid-cols-4">{[{ icon: Factory, title: "Produção Própria", subtitle: "Direto da nossa fábrica" }, { icon: Shirt, title: "Tecidos de Alta Qualidade", subtitle: "Algodão, PV e Dry Fit" }, { icon: Sparkles, title: "Personalização Profissional", subtitle: "Sua marca em cada detalhe" }, { icon: Truck, title: "Agilidade e Compromisso", subtitle: "Atendimento ágil e entrega no prazo" }].map(({ icon: Icon, title, subtitle }) => <div className="benefit" key={title}><Icon strokeWidth={1.4}/><div><strong>{title}</strong><span>{subtitle}</span></div></div>)}</div></section>
+      <section className="section" id="produtos"><div className="site-container"><div className="flex flex-wrap items-end justify-between gap-5"><div><div className="eyebrow"><span className="eyebrow-line"/>Feito para a sua necessidade</div><h2>Nossas linhas de produção</h2><p className="section-intro">Da sua equipe ao seu próximo evento, a peça certa para<br className="hidden sm:block"/> valorizar sua marca e acompanhar sua rotina.</p></div><a href="#orcamento" className="flex items-center gap-2 pb-1 text-xs font-semibold">Encontre a sua peça<ArrowDown className="size-4 text-gold"/></a></div><div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{products.map((product) => <article className="product-card" key={product.title}><div className="overflow-hidden"><img src={product.image} alt={product.title} className="product-photo" loading="lazy"/></div><div className="product-copy"><div className="product-tag">{product.tag}</div><h3>{product.title}</h3><p>{product.description}</p><Button variant="quote" className="mt-4 h-10 w-full justify-between text-xs" onClick={() => selectCategory(product.title)}>Solicite Orçamento<ArrowRight className="text-gold"/></Button></div></article>)}</div></div></section>
+      <section className="section bg-secondary" id="galeria"><div className="site-container"><div className="flex flex-wrap items-end justify-between gap-6"><div><div className="eyebrow"><span className="eyebrow-line"/>Detalhes que fazem a diferença</div><h2>Qualidade em cada peça</h2><p className="section-intro">Inspire-se nas possibilidades para a sua marca.</p></div><div className="flex gap-1" aria-label="Filtrar galeria">{["Todos", "Empresariais", "Esportivos"].map((value) => <Button key={value} variant="filter" data-active={filter === value} aria-pressed={filter === value} className="h-9 px-4 text-xs" onClick={() => setFilter(value)}>{value}</Button>)}</div></div><div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3" data-testid="gallery">{gallery.filter((item) => filter === "Todos" || item.filter === filter).map((item) => <div key={item.alt} className="gallery-item"><img src={item.image} alt={item.alt} loading="lazy" className={`gallery-photo ${item.position}`}/></div>)}</div><p className="mt-4 text-[10px] text-muted-foreground">Imagens ilustrativas das linhas de produção.</p></div></section>
+      <section className="section" id="depoimentos"><div className="site-container"><div className="text-center"><div className="eyebrow justify-center">Quem veste, recomenda</div><h2>A confiança dos nossos clientes</h2><p className="section-intro mx-auto">Histórias reais de quem já escolheu a Águia Dourada.</p></div><div className="mt-9 grid gap-5 md:grid-cols-3">{reviews.map((review) => <article key={review.name} className="flex flex-col rounded-lg border border-border bg-card p-7"><div className="flex gap-1 text-gold" aria-label="5 de 5 estrelas">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="size-4 fill-current"/>)}</div><blockquote className="mb-7 mt-5 flex-1 text-sm leading-7">“{review.text}”</blockquote><div className="flex items-center gap-3 border-t border-border pt-5"><div className="flex size-10 items-center justify-center rounded-full bg-gold-soft text-xs font-bold text-gold">{review.initials}</div><div><h3 className="text-xs font-bold">{review.name}</h3><p className="mt-1 text-[10px] text-muted-foreground">Avaliação no Google</p></div><CheckCheck className="ml-auto size-4 text-gold"/></div></article>)}</div></div></section>
+      <section className="section quote-section" id="orcamento"><div className="site-container grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:gap-24"><div><div className="eyebrow"><span className="eyebrow-line"/>Vamos vestir a sua ideia?</div><h2>Receba sua<br/>Cotação Rápida</h2><p className="section-intro">Conte o que você precisa. Nossa equipe prepara um orçamento personalizado para o seu projeto.</p><div className="mt-7"><div className="quote-point"><Check/>Atendimento direto com a fábrica</div><div className="quote-point"><Check/>Orientação sobre tecidos e personalização</div><div className="quote-point"><Check/>Orçamento sem compromisso</div></div><div className="mt-9 flex items-center gap-3 border-t border-border pt-6"><WhatsAppIcon className="size-8 text-primary"/><div><p className="text-[11px] text-muted-foreground">Prefere conversar agora?</p><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="mt-1 block text-lg font-semibold">(48) 98837-4819</a></div></div></div><form onSubmit={submit} noValidate className="grid grid-cols-2 gap-x-5 gap-y-5"><div className="col-span-2"><label htmlFor="name" className="field-label">Nome / Empresa <span className="text-gold">*</span></label><input id="name" className="field" autoComplete="organization" placeholder="Como podemos chamar você ou sua empresa?" maxLength={100} value={form.name} onChange={(e) => change("name", e.target.value)} aria-invalid={Boolean(errors['name'])} aria-describedby={errors['name'] ? "name-error" : undefined}/>{errors['name'] && <p id="name-error" className="field-error">{errors['name']}</p>}</div><div className="col-span-2 sm:col-span-1"><label htmlFor="phone" className="field-label">WhatsApp <span className="text-gold">*</span></label><input id="phone" type="tel" autoComplete="tel" className="field" placeholder="(48) 99999-9999" maxLength={22} value={form.phone} onChange={(e) => change("phone", e.target.value)} aria-invalid={Boolean(errors['phone'])} aria-describedby={errors['phone'] ? "phone-error" : undefined}/>{errors['phone'] && <p id="phone-error" className="field-error">{errors['phone']}</p>}</div><div className="col-span-2 sm:col-span-1"><label htmlFor="quantity" className="field-label">Quantidade Estimada <span className="text-gold">*</span></label><input id="quantity" type="number" inputMode="numeric" min={1} max={100000} step={1} className="field" placeholder="Ex.: 30, 50, 100 peças" value={form.quantity} onChange={(e) => change("quantity", e.target.value)} aria-invalid={Boolean(errors['quantity'])} aria-describedby={errors['quantity'] ? "quantity-error" : undefined}/>{errors['quantity'] && <p id="quantity-error" className="field-error">{errors['quantity']}</p>}</div><div className="col-span-2"><label htmlFor="category" className="field-label">Tipo de Peça <span className="text-gold">*</span></label><select id="category" className="field" value={form.category} onChange={(e) => change("category", e.target.value)} aria-invalid={Boolean(errors['category'])} aria-describedby={errors['category'] ? "category-error" : undefined}><option value="">Selecione uma linha de produção</option>{categories.map((category) => <option value={category} key={category}>{category}</option>)}</select>{errors['category'] && <p id="category-error" className="field-error">{errors['category']}</p>}</div><div className="col-span-2"><label htmlFor="notes" className="field-label">Observações <span className="font-normal text-muted-foreground">(opcional)</span></label><textarea id="notes" className="field" placeholder="Conte sobre cores, estampa, bordado ou prazo desejado..." maxLength={1000} value={form.notes} onChange={(e) => change("notes", e.target.value)}/>{errors['notes'] && <p className="field-error">{errors['notes']}</p>}</div><Button type="submit" variant="whatsapp" className="col-span-2 h-auto min-h-12 whitespace-normal px-4 py-3 text-xs"><WhatsAppIcon/>Enviar Solicitação no WhatsApp<ArrowRight/></Button><p className="col-span-2 text-center text-[10px] text-muted-foreground">Seus dados serão enviados apenas na conversa pelo WhatsApp.</p>{sent && <p role="status" className="col-span-2 text-center text-xs">Sua solicitação está pronta. Confirme o envio na conversa do WhatsApp. <a className="font-semibold underline" href={quoteUrl(form)} target="_blank" rel="noopener noreferrer">Abrir novamente</a></p>}</form></div></section>
+    </main>
+    <footer className="footer"><div className="site-container"><div className="grid gap-9 pb-10 md:grid-cols-[1.2fr_.7fr_1fr]"><div><Brand footer/><p className="mt-5 max-w-72 text-xs leading-6">Roupas e uniformes personalizados.<br/>Qualidade, identidade e cuidado em cada costura.</p><p className="mt-4 flex items-center gap-2 text-xs"><MapPin className="size-4 text-gold"/>São José · Santa Catarina</p></div><div><h3 className="mb-5 text-xs font-bold">Explore</h3><div className="flex flex-col gap-3">{navItems.map((item) => <a key={item.id} href={`#${item.id}`} className="text-xs">{item.label}</a>)}<a href="#orcamento" className="text-xs">Solicite Orçamento</a></div></div><div><h3 className="mb-5 flex items-center gap-2 text-xs font-bold"><Clock3 className="size-4 text-gold"/>Horário de atendimento</h3>{openingHours.map((hours) => <div key={hours.days} className="mb-4"><p className="text-xs">{hours.days}</p><p className="mt-1 text-xs">{hours.periods}</p></div>)}<a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-xs"><WhatsAppIcon className="size-4"/>(48) 98837-4819</a></div></div><div className="flex flex-wrap justify-between gap-3 border-t border-hero-muted/20 py-5 text-[10px] text-hero-muted"><span>© 2026 Águia Dourada Confecções e Uniformes. Todos os direitos reservados.</span><span>Feito com cuidado. Do tecido à entrega.</span></div></div></footer>
+    <Button variant="whatsapp" asChild className="floating-whatsapp" title="Conversar pelo WhatsApp"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp"><WhatsAppIcon className="size-7"/></a></Button>
+  </>;
 }

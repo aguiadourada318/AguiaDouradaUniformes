@@ -1,0 +1,7 @@
+# Página Águia Dourada
+- [x] Criar página e fotografias ilustrativas de produtos.
+- [x] Implementar filtros, seleção de categoria e orçamento validado via WhatsApp.
+- [x] Verificar navegação, formulário e visual em computador e celular.
+- [x] Confirmar WhatsApp oficial: (48) 98837-4819; aplicar em todos os contatos.
+- [x] Conferir as seis avaliações enviadas e inserir três depoimentos reais: Eduardo, Josi e Thaís.
+- [x] Confirmar horário de atendimento: segunda a sexta 08h–12h e 13h–18h; sábado 08h–12h.

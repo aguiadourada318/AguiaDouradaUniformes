@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the requested long-scrolling site at `/`, with section anchors, because the brief explicitly requests in-page scrolling.
+- Keep quote validation and WhatsApp message construction in a browser-safe shared module; the quote opens WhatsApp without storing personal data or using a server.
+- Only publish verified customer reviews; never invent testimonials or attribution.

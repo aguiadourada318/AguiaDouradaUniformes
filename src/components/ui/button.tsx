@@ -9,6 +9,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        whatsapp: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
+        quote: "border border-border bg-card text-foreground hover:bg-secondary",
+        filter: "bg-transparent text-muted-foreground hover:text-foreground data-[active=true]:bg-foreground data-[active=true]:text-background rounded-full",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
