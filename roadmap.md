@@ -5,3 +5,4 @@
 - [x] Confirmar WhatsApp oficial: (48) 98837-4819; aplicar em todos os contatos.
 - [x] Conferir as seis avaliações enviadas e inserir três depoimentos reais: Eduardo, Josi e Thaís.
 - [x] Confirmar horário de atendimento: segunda a sexta 08h–12h e 13h–18h; sábado 08h–12h.
+- [x] Aplicar logomarca original, favicon e paleta oficial; conferir computador e celular.

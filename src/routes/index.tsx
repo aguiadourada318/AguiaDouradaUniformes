@@ -9,6 +9,7 @@ import business from "@/assets/product-0.asset.json";
 import sports from "@/assets/product-1.asset.json";
 import events from "@/assets/product-2.asset.json";
 import jackets from "@/assets/product-3.asset.json";
+import logo from "@/assets/aguia-dourada-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -24,11 +25,8 @@ export const Route = createFileRoute("/")({
 function WhatsAppIcon({ className = "size-5" }: { className?: string }) {
   return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M20.8 11.6a8.8 8.8 0 0 1-13 7.8L3 20.7l1.3-4.6A8.8 8.8 0 1 1 20.8 11.6Z"/><path d="M8.2 7.5c.5-.4 1.2 1.2 1.4 1.7.1.4-.5.8-.6 1.1.4 1.2 1.5 2.3 2.9 2.9.4-.1.7-.9 1.1-.8.5.2 2.1.9 2.2 1.4.1.8-.8 1.5-1.6 1.5-2.4 0-6.7-3.4-6.7-5.7 0-.9.5-1.7 1.3-2.1Z"/></svg>;
 }
-function EagleMark() {
-  return <svg viewBox="0 0 64 64" className="brand-mark" fill="currentColor" aria-hidden="true"><path d="M30 29 5 12l8 19 15 8-7 9 11-4 11 4-7-9 15-8 8-19-25 17 1-10-7-3 3 8z"/><path d="m8 33 20 8-6 7-9-7zm48 0-20 8 6 7 9-7z"/><path d="m29 47 3-1 3 1 4 10-7-4-7 4z"/></svg>;
-}
 function Brand({ footer = false }: { footer?: boolean }) {
-  return <a href="#inicio" className="brand" aria-label="Águia Dourada — Início"><EagleMark/><div><div className="brand-name">Águia Dourada</div><div className="brand-subtitle">Confecções {footer ? "e uniformes" : "& Uniformes"}</div></div></a>;
+  return <a href="#inicio" className={`brand${footer ? " brand-footer" : ""}`} aria-label="Águia Dourada — Início"><img src={logo.url} width={675} height={450} className="brand-logo" alt="Águia Dourada — Confecção e Uniformes"/></a>;
 }
 const navItems = [{ id: "inicio", label: "Início" }, { id: "produtos", label: "Produtos" }, { id: "galeria", label: "Galeria" }, { id: "depoimentos", label: "Depoimentos" }];
 const products = [
