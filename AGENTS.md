@@ -33,3 +33,4 @@ use the editor.
 - Keep quote validation and WhatsApp message construction in a browser-safe shared module; the quote opens WhatsApp without storing personal data or using a server.
 - Only publish verified customer reviews; never invent testimonials or attribution.
 - Display the supplied logo through a cropped original asset, not a recreated drawing; derive the favicon from its eagle to preserve brand fidelity.
+- Product catalogue (names, descriptions, photos, categories) lives in src/lib/catalog.ts and comes verbatim from the client's catalogue PDF; quote categories derive from it so the form always matches the catalogue.

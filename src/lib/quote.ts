@@ -1,6 +1,7 @@
 import { z } from "zod";
+import { catalog } from "./catalog";
 
-export const categories = ["Uniformes Empresariais", "Linha Esportiva & Dry Fit", "Camisetas Promocionais & Eventos", "Jaquetas e Agasalhos"] as const;
+export const categories = catalog.map((category) => category.name) as [string, ...string[]];
 export const whatsappNumber = "5548988374819";
 export const quoteSchema = z.object({
   name: z.string().trim().min(2, "Informe seu nome ou empresa.").max(100, "Use até 100 caracteres."),
