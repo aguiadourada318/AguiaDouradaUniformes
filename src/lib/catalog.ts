@@ -1,4 +1,11 @@
 // Product names, descriptions and photos come from the client's catalogue PDF (PREÇOS_FOTOS_PESOS_SKU_S - PRODUTOS).
+const galleryAssets = import.meta.glob<{ url: string }>("../assets/gallery/*.asset.json", { eager: true, import: "default" });
+function galleryPhoto(name: string) {
+  const asset = galleryAssets[`../assets/gallery/e-${name}.asset.json`];
+  if (!asset) throw new Error(`Foto da galeria ausente: ${name}`);
+  return asset.url;
+}
+
 const assets = import.meta.glob<{ url: string }>("../assets/catalog/*.asset.json", { eager: true, import: "default" });
 function photo(name: string) {
   const asset = assets[`../assets/catalog/${name}.asset.json`];
@@ -66,9 +73,9 @@ export const catalog: Category[] = [
     name: "Jaquetas",
     tagline: "Moletom, helanca e nylon semi-impermeável",
     products: [
-      { name: "Jaqueta Moletom 2 ou 3 Cabos", detail: "Com botão · Gola · Bolso lateral · Manga normal", photos: [photo("jaqueta-moletom-1"), photo("jaqueta-moletom-2")], description: "Jaqueta com botão, gola, bolsos laterais e mangas tradicionais, disponível em moletom de 2 ou 3 cabos. Ideal para uniformes personalizados e equipes que buscam uma peça versátil para o dia a dia." },
-      { name: "Jaqueta Nylon Semi-impermeável", detail: "Com zíper · Gola · Bolso lateral · Manga normal · Forro fibra", photos: [photo("jaqueta-nylon-gola-1"), photo("jaqueta-nylon-gola-2")], description: "Jaqueta com zíper, gola, bolsos laterais, mangas tradicionais e forro de fibra. Confeccionada em nylon semi-impermeável, é uma opção prática para uniformes profissionais e equipes que precisam de proteção leve contra a umidade." },
-      { name: "Jaqueta Nylon Semi-impermeável", detail: "Com zíper · Capuz · Bolso lateral · Manga normal · Forro fibra", photos: [photo("jaqueta-nylon-capuz-1"), photo("jaqueta-nylon-capuz-2")], description: "Jaqueta com zíper, capuz, bolsos laterais, mangas tradicionais e forro de fibra. Produzida em nylon semi-impermeável, é ideal para uniformes e equipes que buscam praticidade em condições de umidade leve." },
+      { name: "Jaqueta Moletom 2 ou 3 Cabos", detail: "Com botão · Gola · Bolso lateral · Manga normal", photos: [photo("jaqueta-moletom-2"), photo("jaqueta-moletom-1")], description: "Jaqueta com botão, gola, bolsos laterais e mangas tradicionais, disponível em moletom de 2 ou 3 cabos. Ideal para uniformes personalizados e equipes que buscam uma peça versátil para o dia a dia." },
+      { name: "Jaqueta Nylon Semi-impermeável", detail: "Com zíper · Gola · Bolso lateral · Manga normal · Forro fibra", photos: [photo("jaqueta-nylon-gola-2"), photo("jaqueta-nylon-gola-1")], description: "Jaqueta com zíper, gola, bolsos laterais, mangas tradicionais e forro de fibra. Confeccionada em nylon semi-impermeável, é uma opção prática para uniformes profissionais e equipes que precisam de proteção leve contra a umidade." },
+      { name: "Jaqueta Nylon Semi-impermeável", detail: "Com zíper · Capuz · Bolso lateral · Manga normal · Forro fibra", photos: [photo("jaqueta-nylon-capuz-2"), photo("jaqueta-nylon-capuz-1")], description: "Jaqueta com zíper, capuz, bolsos laterais, mangas tradicionais e forro de fibra. Produzida em nylon semi-impermeável, é ideal para uniformes e equipes que buscam praticidade em condições de umidade leve." },
     ],
     alsoAvailable: ["Jaqueta Moletom · Zíper · Gola · Bolso lateral · Manga raglan", "Jaqueta Moletom · Zíper · Gola · Bolso canguru · Manga normal", "Jaqueta Moletom · Zíper · Gola · Bolso canguru · Manga raglan", "Jaqueta Moletom · Zíper · Capuz · Bolso lateral · Manga normal", "Jaqueta Moletom · Zíper · Capuz · Bolso lateral · Manga raglan", "Jaqueta Moletom · Zíper · Capuz · Bolso canguru · Manga normal", "Jaqueta Moletom · Zíper · Capuz · Bolso canguru · Manga raglan", "Jaqueta Helanca Felpuda · Zíper · Gola · Bolso lateral · Manga normal", "Jaqueta Helanca Felpuda · Zíper · Gola · Bolso lateral · Manga raglan", "Jaqueta Helanca Felpuda · Zíper · Capuz · Bolso lateral · Manga normal", "Jaqueta Helanca Felpuda · Zíper · Capuz · Bolso lateral · Manga raglan", "Jaqueta Nylon Semi-impermeável · Zíper · Gola · Manga raglan · Forro fibra", "Jaqueta Nylon Semi-impermeável · Zíper · Capuz · Manga raglan · Forro fibra"],
   },
@@ -76,7 +83,7 @@ export const catalog: Category[] = [
     name: "Corta-ventos",
     tagline: "Gola padre ou capuz, com ou sem forro",
     products: [
-      { name: "Corta-vento Gola Padre", detail: "Sem bolso · Com elástico · Manga normal", photos: [photo("cortavento-padre"), photo("cortavento-padre-modelo")], description: "Jaqueta corta-vento com gola padre, sem bolsos, mangas tradicionais e acabamento com elástico. Ideal para uniformes de equipes e empresas que buscam uma peça leve, prática e de visual esportivo." },
+      { name: "Corta-vento Gola Padre", detail: "Sem bolso · Com elástico · Manga normal", photos: [photo("cortavento-padre-modelo"), photo("cortavento-padre")], description: "Jaqueta corta-vento com gola padre, sem bolsos, mangas tradicionais e acabamento com elástico. Ideal para uniformes de equipes e empresas que buscam uma peça leve, prática e de visual esportivo." },
       { name: "Corta-vento com Capuz", detail: "Bolso lateral · Com elástico · Manga normal", photos: [photo("cortavento-capuz-modelo"), photo("cortavento-capuz-costas")], description: "Jaqueta corta-vento com capuz, bolsos laterais, mangas tradicionais e acabamento com elástico. Ideal para uniformes personalizados, oferecendo praticidade e um visual esportivo para equipes e empresas." },
     ],
     alsoAvailable: ["Gola Padre · Com elástico · Manga raglan", "Gola Padre · Sem elástico · Manga normal", "Gola Padre · Sem elástico · Manga raglan", "Capuz · Com elástico · Manga raglan", "Capuz · Sem elástico · Manga normal", "Capuz · Sem elástico · Manga raglan", "Capuz · Com elástico · Manga normal · Forro fibra", "Capuz · Com elástico · Manga raglan · Forro fibra", "Capuz · Sem elástico · Manga normal · Forro fibra", "Capuz · Sem elástico · Manga raglan · Forro fibra"],
@@ -84,12 +91,12 @@ export const catalog: Category[] = [
 ];
 
 export const lookbook = [
-  { image: photo("modelo-polo-cinza"), alt: "Modelo vestindo camisa polo cinza" },
-  { image: photo("modelo-polo-preta"), alt: "Modelo vestindo camisa polo preta" },
-  { image: photo("modelo-regata-bermuda"), alt: "Modelo com regata e bermuda personalizadas" },
-  { image: photo("modelo-camiseta-branca"), alt: "Modelo vestindo camiseta branca" },
-  { image: photo("modelo-regata-calca"), alt: "Modelo com regata e calça" },
-  { image: photo("modelo-regata-costas"), alt: "Regata com estampa personalizada nas costas" },
-  { image: photo("polo-piquet-modelo"), alt: "Camisa polo feminina preta" },
-  { image: photo("cortavento-padre-modelo"), alt: "Corta-vento bordô com logotipo bordado" },
+  { image: galleryPhoto("modelo-polo-cinza"), alt: "Modelo vestindo camisa polo cinza" },
+  { image: galleryPhoto("modelo-polo-preta"), alt: "Modelo vestindo camisa polo preta" },
+  { image: galleryPhoto("modelo-regata-bermuda"), alt: "Modelo com regata e bermuda personalizadas" },
+  { image: galleryPhoto("modelo-camiseta-branca"), alt: "Modelo vestindo camiseta branca" },
+  { image: galleryPhoto("modelo-regata-calca"), alt: "Modelo com regata e calça" },
+  { image: galleryPhoto("modelo-regata-costas"), alt: "Regata com estampa personalizada nas costas" },
+  { image: galleryPhoto("polo-piquet-modelo"), alt: "Camisa polo feminina preta" },
+  { image: galleryPhoto("cortavento-padre-modelo"), alt: "Corta-vento bordô com logotipo bordado" },
 ];

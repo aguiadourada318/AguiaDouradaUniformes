@@ -6,3 +6,5 @@
 - [x] Conferir as seis avaliações enviadas e inserir três depoimentos reais: Eduardo, Josi e Thaís.
 - [x] Confirmar horário de atendimento: segunda a sexta 08h–12h e 13h–18h; sábado 08h–12h.
 - [x] Aplicar logomarca original, favicon e paleta oficial; conferir computador e celular.- [x] Catálogo por categorias com fotos, nomes e descrições do PDF enviado.
+
+- [x] Aplicar marca oficial no banner, destacar orçamento, reorganizar nomes e fotos e tratar galeria.

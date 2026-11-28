@@ -68,7 +68,7 @@
 .section h2 { font-size: 34px; line-height: 1.25; font-weight: 750; margin-top: 12px; }
 .section-intro { font-size: 13px; line-height: 1.8; color: var(--muted-foreground); margin-top: 12px; max-width: 480px; }
 .product-card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card); }
-.product-media { position: relative; aspect-ratio: 1; overflow: hidden; background: #fff; border-bottom: 1px solid var(--border); }
+.product-media { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--card); border-bottom: 1px solid var(--border); }
 .product-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 18px; transition: opacity .4s, transform .5s; }
 .product-photo-alt { opacity: 0; }
 .product-card:hover .product-photo-alt { opacity: 1; }
@@ -86,9 +86,10 @@
 .product-copy { padding: 23px 20px 20px; }
 .product-copy h3 { font-size: 16px; font-weight: 750; line-height: 1.5; min-height: 48px; }
 .product-copy p { font-size: 12px; color: var(--muted-foreground); line-height: 1.8; margin: 8px 0 18px; }
+.product-fabric { display: block; font-size: 14px; font-weight: 600; color: var(--gold-ink); }
 .product-tag { color: var(--gold-ink); font-size: 9px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
 .gallery-photo { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.gallery-item { aspect-ratio: .75; overflow: hidden; border-radius: 5px; }
+.gallery-item { background: var(--card); aspect-ratio: .75; overflow: hidden; border-radius: 5px; }
 .gallery-item:hover .gallery-photo { transform: scale(1.05); }
 .field-label { font-size: 12px; font-weight: 600; display: block; margin-bottom: 9px; }
 .field { display: block; width: 100%; height: 46px; border: 1px solid var(--border); border-radius: 5px; padding: 11px 13px; background: var(--card); font: inherit; font-size: 12px; color: var(--foreground); outline: none; }
