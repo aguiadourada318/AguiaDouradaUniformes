@@ -12,6 +12,9 @@ it("mostra o endereço e o contato oficiais no rodapé", () => {
   expect(contact.phone).toBe("(48) 98837-4819");
   expect(contact.instagram).toBe("@aguiadouradauniformes");
 });
+it("mostra os horários de segunda a sexta e de sábado no rodapé", () => {
+  expect(contact.hours).toEqual(["Seg — Sex, 08h às 18h", "Sáb, 08h às 12h"]);
+});
 it("aponta o mapa para o ponto oficial da fábrica", () => {
   expect(contact.mapUrl).toBe("https://maps.app.goo.gl/nv6YSatuDArwxLuB6");
   expect(contact.mapEmbedUrl).toContain("output=embed");

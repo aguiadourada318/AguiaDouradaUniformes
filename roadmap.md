@@ -10,3 +10,4 @@
 - [x] Aplicar marca oficial no banner, destacar orçamento, reorganizar nomes e fotos e tratar galeria.
 - [x] Malha após o nome, listas "Também disponível" reduzidas, fotos de bermudas/calças de frente
 - [x] Novo slogan no banner e rodapé com Contato (endereço, WhatsApp, Instagram, horário) e mapa do Google
+- [x] Incluir horário de sábado (08h às 12h) no rodapé

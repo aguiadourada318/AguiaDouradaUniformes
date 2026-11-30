@@ -13,7 +13,7 @@ export const contact = {
   phone: "(48) 98837-4819",
   instagram: "@aguiadouradauniformes",
   instagramUrl: "https://instagram.com/aguiadouradauniformes",
-  hours: "Seg — Sex, 08h às 18h",
+  hours: ["Seg — Sex, 08h às 18h", "Sáb, 08h às 12h"],
   mapUrl: "https://maps.app.goo.gl/nv6YSatuDArwxLuB6",
   mapEmbedUrl: "https://www.google.com/maps?q=-27.5414976,-48.6406757&z=17&hl=pt-BR&output=embed",
 };
