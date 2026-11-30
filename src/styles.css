@@ -54,7 +54,8 @@
 .eyebrow { display: flex; align-items: center; gap: 9px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--gold-ink); }
 .hero .eyebrow { color: var(--gold); }
 .eyebrow-line { width: 26px; height: 1px; background: var(--gold); }
-.hero h1 { font-size: 52px; font-weight: 750; line-height: 1.16; max-width: 610px; margin: 23px 0; }
+.hero h1 { font-size: 52px; font-weight: 750; line-height: 1.16; max-width: 680px; margin: 23px 0; }
+.hero-tagline { display: block; margin-top: 14px; font-size: 30px; line-height: 1.3; font-weight: 650; }
 .hero-description { color: var(--hero-muted); font-size: 15px; line-height: 1.85; max-width: 460px; }
 .hero-cta { margin-top: 29px; min-height: 52px; padding: 14px 24px; font-size: 13px; }
 .hero-footnote { display: flex; gap: 7px; align-items: center; color: var(--hero-muted); font-size: 11px; margin-top: 17px; }
@@ -102,6 +103,10 @@ textarea.field { height: 106px; resize: vertical; }
 .floating-whatsapp { position: fixed; right: 25px; bottom: 25px; z-index: 45; width: 54px; height: 54px; border-radius: 50%; box-shadow: var(--shadow-float); }
 .footer { background: var(--hero); color: var(--hero-foreground); padding-top: 48px; }
 .footer .brand-subtitle, .footer p, .footer a:not(.brand) { color: var(--hero-muted); }
+.footer-contact { display: grid; gap: 13px; font-size: 12px; line-height: 1.65; }
+.footer-contact svg { color: var(--gold); width: 16px; height: 16px; flex-shrink: 0; }
+.footer-map { display: block; width: 100%; height: 215px; border: 0; border-radius: 6px; }
+.footer-bottom { padding-right: 78px; }
 .mobile-nav { display: none; }
 @media (min-width: 1600px) { .hero { min-height: 650px; } }
 @media (max-width: 1023px) {
@@ -118,7 +123,8 @@ textarea.field { height: 106px; resize: vertical; }
  .hero-image { object-position: 63% center; opacity: .55; }
  .hero::after { background: linear-gradient(90deg, var(--hero), color-mix(in oklch, var(--hero) 45%, transparent)); }
  .hero-content { padding-block: 58px 65px; }
- .hero h1 { font-size: 38px; max-width: 390px; line-height: 1.2; }
+ .hero h1 { font-size: 34px; max-width: 430px; line-height: 1.2; }
+ .hero-tagline { font-size: 22px; }
  .hero-description { font-size: 14px; max-width: 350px; }
  .hero-cta { padding-inline: 16px; font-size: 12px; width: 100%; max-width: 350px; white-space: normal; }
  .hero-stamp { display: none; }
