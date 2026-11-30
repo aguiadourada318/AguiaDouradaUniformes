@@ -86,7 +86,7 @@
 .product-copy { padding: 23px 20px 20px; }
 .product-copy h3 { font-size: 16px; font-weight: 750; line-height: 1.5; min-height: 48px; }
 .product-copy p { font-size: 12px; color: var(--muted-foreground); line-height: 1.8; margin: 8px 0 18px; }
-.product-fabric { display: block; font-size: 14px; font-weight: 600; color: var(--gold-ink); }
+.product-fabric { display: inline; font-size: 14px; font-weight: 600; color: var(--gold-ink); }
 .product-tag { color: var(--gold-ink); font-size: 9px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
 .gallery-photo { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .gallery-item { background: var(--card); aspect-ratio: .75; overflow: hidden; border-radius: 5px; }

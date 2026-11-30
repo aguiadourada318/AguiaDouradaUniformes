@@ -47,16 +47,16 @@ export const catalog: Category[] = [
       { name: "Camisete Social Feminina Manga Curta", detail: "Malha 100% Algodão", photos: [photo("camisete-algodao-modelo"), photo("camisete-algodao-costas")] },
       { name: "Camisete Social Feminina Manga Curta", detail: "Malha Gabardine", photos: [photo("camisete-gabardine-2"), photo("camisete-gabardine-1")] },
     ],
-    alsoAvailable: ["Camisete Social Feminina Manga Curta · Malha Tricoline com Elastano", "Camisete Social Feminina Manga Longa · Malha 100% Algodão", "Camisete Social Feminina Manga Longa · Malha Gabardine", "Camisete Social Feminina Manga Longa · Malha Tricoline com Elastano", "Camisa Social Masculina Manga Curta · Malha 100% Algodão", "Camisa Social Masculina Manga Curta · Malha Gabardine", "Camisa Social Masculina Manga Curta · Malha Tricoline com Elastano", "Camisa Social Masculina Manga Longa · Malha 100% Algodão", "Camisa Social Masculina Manga Longa · Malha Gabardine", "Camisa Social Masculina Manga Longa · Malha Tricoline com Elastano"],
+    alsoAvailable: ["Malha Tricoline com Elastano"],
   },
   {
     name: "Bermudas e Calças",
     tagline: "Brim e elanca colegial",
     products: [
-      { name: "Bermuda", detail: "Brim", photos: [photo("bermuda-brim-1"), photo("bermuda-brim-2")], description: "Bermuda em brim, ideal para uniformes profissionais e atividades do dia a dia. Uma peça prática e versátil, indicada para equipes que precisam de um visual padronizado e funcional no ambiente de trabalho." },
-      { name: "Bermuda", detail: "Elanca Colegial", photos: [photo("bermuda-elanca-1"), photo("bermuda-elanca-2")], description: "Bermuda em elanca colegial, ideal para uniformes escolares, esportivos e atividades coletivas. Uma opção versátil para compor conjuntos práticos e padronizados, conforme a necessidade de cada equipe." },
-      { name: "Calça", detail: "Brim", photos: [photo("calca-brim-1"), photo("calca-brim-2")], description: "Calça em brim, indicada para uniformes profissionais que exigem praticidade e resistência no uso cotidiano. Ideal para empresas, equipes de manutenção e diferentes atividades que pedem um visual funcional." },
-      { name: "Calça", detail: "Elanca Colegial", photos: [photo("calca-elanca-1"), photo("calca-elanca-2")], description: "Calça em elanca colegial, ideal para uniformes escolares, esportivos e conjuntos de uso coletivo. Uma opção versátil para compor um visual padronizado, com praticidade para a rotina diária." },
+      { name: "Bermuda", detail: "Brim", photos: [photo("bermuda-brim-2"), photo("bermuda-brim-1")], description: "Bermuda em brim, ideal para uniformes profissionais e atividades do dia a dia. Uma peça prática e versátil, indicada para equipes que precisam de um visual padronizado e funcional no ambiente de trabalho." },
+      { name: "Bermuda", detail: "Elanca Colegial", photos: [photo("bermuda-elanca-2"), photo("bermuda-elanca-1")], description: "Bermuda em elanca colegial, ideal para uniformes escolares, esportivos e atividades coletivas. Uma opção versátil para compor conjuntos práticos e padronizados, conforme a necessidade de cada equipe." },
+      { name: "Calça", detail: "Brim", photos: [photo("calca-brim-2"), photo("calca-brim-1")], description: "Calça em brim, indicada para uniformes profissionais que exigem praticidade e resistência no uso cotidiano. Ideal para empresas, equipes de manutenção e diferentes atividades que pedem um visual funcional." },
+      { name: "Calça", detail: "Elanca Colegial", photos: [photo("calca-elanca-2"), photo("calca-elanca-1")], description: "Calça em elanca colegial, ideal para uniformes escolares, esportivos e conjuntos de uso coletivo. Uma opção versátil para compor um visual padronizado, com praticidade para a rotina diária." },
     ],
     alsoAvailable: [],
   },
@@ -77,7 +77,7 @@ export const catalog: Category[] = [
       { name: "Jaqueta Nylon Semi-impermeável", detail: "Com zíper · Gola · Bolso lateral · Manga normal · Forro fibra", photos: [photo("jaqueta-nylon-gola-2"), photo("jaqueta-nylon-gola-1")], description: "Jaqueta com zíper, gola, bolsos laterais, mangas tradicionais e forro de fibra. Confeccionada em nylon semi-impermeável, é uma opção prática para uniformes profissionais e equipes que precisam de proteção leve contra a umidade." },
       { name: "Jaqueta Nylon Semi-impermeável", detail: "Com zíper · Capuz · Bolso lateral · Manga normal · Forro fibra", photos: [photo("jaqueta-nylon-capuz-2"), photo("jaqueta-nylon-capuz-1")], description: "Jaqueta com zíper, capuz, bolsos laterais, mangas tradicionais e forro de fibra. Produzida em nylon semi-impermeável, é ideal para uniformes e equipes que buscam praticidade em condições de umidade leve." },
     ],
-    alsoAvailable: ["Jaqueta Moletom · Zíper · Gola · Bolso lateral · Manga raglan", "Jaqueta Moletom · Zíper · Gola · Bolso canguru · Manga normal", "Jaqueta Moletom · Zíper · Gola · Bolso canguru · Manga raglan", "Jaqueta Moletom · Zíper · Capuz · Bolso lateral · Manga normal", "Jaqueta Moletom · Zíper · Capuz · Bolso lateral · Manga raglan", "Jaqueta Moletom · Zíper · Capuz · Bolso canguru · Manga normal", "Jaqueta Moletom · Zíper · Capuz · Bolso canguru · Manga raglan", "Jaqueta Helanca Felpuda · Zíper · Gola · Bolso lateral · Manga normal", "Jaqueta Helanca Felpuda · Zíper · Gola · Bolso lateral · Manga raglan", "Jaqueta Helanca Felpuda · Zíper · Capuz · Bolso lateral · Manga normal", "Jaqueta Helanca Felpuda · Zíper · Capuz · Bolso lateral · Manga raglan", "Jaqueta Nylon Semi-impermeável · Zíper · Gola · Manga raglan · Forro fibra", "Jaqueta Nylon Semi-impermeável · Zíper · Capuz · Manga raglan · Forro fibra"],
+    alsoAvailable: ["Malha Helanca Felpuda"],
   },
   {
     name: "Corta-ventos",
@@ -86,7 +86,7 @@ export const catalog: Category[] = [
       { name: "Corta-vento Gola Padre", detail: "Sem bolso · Com elástico · Manga normal", photos: [photo("cortavento-padre-modelo"), photo("cortavento-padre")], description: "Jaqueta corta-vento com gola padre, sem bolsos, mangas tradicionais e acabamento com elástico. Ideal para uniformes de equipes e empresas que buscam uma peça leve, prática e de visual esportivo." },
       { name: "Corta-vento com Capuz", detail: "Bolso lateral · Com elástico · Manga normal", photos: [photo("cortavento-capuz-modelo"), photo("cortavento-capuz-costas")], description: "Jaqueta corta-vento com capuz, bolsos laterais, mangas tradicionais e acabamento com elástico. Ideal para uniformes personalizados, oferecendo praticidade e um visual esportivo para equipes e empresas." },
     ],
-    alsoAvailable: ["Gola Padre · Com elástico · Manga raglan", "Gola Padre · Sem elástico · Manga normal", "Gola Padre · Sem elástico · Manga raglan", "Capuz · Com elástico · Manga raglan", "Capuz · Sem elástico · Manga normal", "Capuz · Sem elástico · Manga raglan", "Capuz · Com elástico · Manga normal · Forro fibra", "Capuz · Com elástico · Manga raglan · Forro fibra", "Capuz · Sem elástico · Manga normal · Forro fibra", "Capuz · Sem elástico · Manga raglan · Forro fibra"],
+    alsoAvailable: [],
   },
 ];
 

@@ -8,3 +8,4 @@
 - [x] Aplicar logomarca original, favicon e paleta oficial; conferir computador e celular.- [x] Catálogo por categorias com fotos, nomes e descrições do PDF enviado.
 
 - [x] Aplicar marca oficial no banner, destacar orçamento, reorganizar nomes e fotos e tratar galeria.
+- [x] Malha após o nome, listas "Também disponível" reduzidas, fotos de bermudas/calças de frente
