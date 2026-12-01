@@ -14,3 +14,4 @@
 - [x] Remover o fundo das quatro fotos dos Corta-Ventos e conferir o resultado na página
 - [x] Adicionar campo opcional de cupom de desconto ao orçamento e à mensagem do WhatsApp
 - [x] Explicar o uso de fotos de clientes e a inclusão de mais avaliações reais do Google
+- [ ] Confirmar o perfil da Águia Dourada pelo link enviado e recuperar suas 10 avaliações no Google
