@@ -83,8 +83,8 @@ export const catalog: Category[] = [
     name: "Corta-ventos",
     tagline: "Gola padre ou capuz, com ou sem forro",
     products: [
-      { name: "Corta-vento Gola Padre", detail: "Sem bolso · Com elástico · Manga normal", photos: [photo("cortavento-padre-modelo"), photo("cortavento-padre")], description: "Jaqueta corta-vento com gola padre, sem bolsos, mangas tradicionais e acabamento com elástico. Ideal para uniformes de equipes e empresas que buscam uma peça leve, prática e de visual esportivo." },
-      { name: "Corta-vento com Capuz", detail: "Bolso lateral · Com elástico · Manga normal", photos: [photo("cortavento-capuz-modelo"), photo("cortavento-capuz-costas")], description: "Jaqueta corta-vento com capuz, bolsos laterais, mangas tradicionais e acabamento com elástico. Ideal para uniformes personalizados, oferecendo praticidade e um visual esportivo para equipes e empresas." },
+      { name: "Corta-vento Gola Padre", detail: "Sem bolso · Com elástico · Manga normal", photos: [galleryPhoto("cortavento-padre-modelo-sem-fundo"), galleryPhoto("cortavento-padre-sem-fundo")], description: "Jaqueta corta-vento com gola padre, sem bolsos, mangas tradicionais e acabamento com elástico. Ideal para uniformes de equipes e empresas que buscam uma peça leve, prática e de visual esportivo." },
+      { name: "Corta-vento com Capuz", detail: "Bolso lateral · Com elástico · Manga normal", photos: [galleryPhoto("cortavento-capuz-modelo-sem-fundo"), galleryPhoto("cortavento-capuz-costas-sem-fundo")], description: "Jaqueta corta-vento com capuz, bolsos laterais, mangas tradicionais e acabamento com elástico. Ideal para uniformes personalizados, oferecendo praticidade e um visual esportivo para equipes e empresas." },
     ],
     alsoAvailable: [],
   },
@@ -98,5 +98,5 @@ export const lookbook = [
   { image: galleryPhoto("modelo-regata-calca"), alt: "Modelo com regata e calça" },
   { image: galleryPhoto("modelo-regata-costas"), alt: "Regata com estampa personalizada nas costas" },
   { image: galleryPhoto("polo-piquet-modelo"), alt: "Camisa polo feminina preta" },
-  { image: galleryPhoto("cortavento-padre-modelo"), alt: "Corta-vento bordô com logotipo bordado" },
+  { image: galleryPhoto("cortavento-padre-modelo-sem-fundo"), alt: "Corta-vento bordô com logotipo bordado" },
 ];

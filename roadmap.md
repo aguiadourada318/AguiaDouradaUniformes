@@ -11,3 +11,4 @@
 - [x] Malha após o nome, listas "Também disponível" reduzidas, fotos de bermudas/calças de frente
 - [x] Novo slogan no banner e rodapé com Contato (endereço, WhatsApp, Instagram, horário) e mapa do Google
 - [x] Incluir horário de sábado (08h às 12h) no rodapé
+- [x] Remover o fundo das quatro fotos dos Corta-Ventos e conferir o resultado na página
