@@ -8,6 +8,7 @@ export const quoteSchema = z.object({
   phone: z.string().trim().max(22).refine((value) => /^\+?[\d\s().-]+$/.test(value) && value.replace(/\D/g, "").length >= 10 && value.replace(/\D/g, "").length <= 13, "Informe um WhatsApp válido com DDD."),
   category: z.enum(categories, { error: "Selecione o tipo de peça." }),
   quantity: z.coerce.number().int("Informe uma quantidade inteira.").min(1, "Informe pelo menos 1 peça.").max(100000, "Para volumes maiores, fale diretamente conosco."),
+  coupon: z.string().trim().max(50, "Use até 50 caracteres.").default(""),
   notes: z.string().trim().max(1000, "Use até 1.000 caracteres."),
 });
 export type Quote = z.infer<typeof quoteSchema>;
@@ -17,5 +18,5 @@ export function whatsappUrl(message = "Olá! Gostaria de solicitar um orçamento
 }
 export function quoteUrl(input: unknown) {
   const quote = quoteSchema.parse(input);
-  return whatsappUrl(["Olá, Águia Dourada! Gostaria de solicitar um orçamento.", "", `Nome / Empresa: ${quote.name}`, `WhatsApp: ${quote.phone}`, `Tipo de peça: ${quote.category}`, `Quantidade estimada: ${quote.quantity} peças`, `Observações: ${quote.notes || "Não informadas"}`].join("\n"));
+  return whatsappUrl(["Olá, Águia Dourada! Gostaria de solicitar um orçamento.", "", `Nome / Empresa: ${quote.name}`, `WhatsApp: ${quote.phone}`, `Tipo de peça: ${quote.category}`, `Quantidade estimada: ${quote.quantity} peças`, `Cupom de desconto: ${quote.coupon || "Não informado"}`, `Observações: ${quote.notes || "Não informadas"}`].join("\n"));
 }

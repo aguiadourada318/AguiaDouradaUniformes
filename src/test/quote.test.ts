@@ -11,6 +11,15 @@ describe("Orçamento pelo WhatsApp", () => {
     expect(text).toContain("Quantidade estimada: 50 peças");
     expect(text).toContain("Cor verde & estampa frontal");
   });
+  it("inclui o cupom de desconto informado na mensagem", () => {
+    const text = new URL(quoteUrl({ ...valid, coupon: "AGUIA10" })).searchParams.get("text");
+    expect(text).toContain("Cupom de desconto: AGUIA10");
+  });
+  it("permite solicitar orçamento sem informar cupom", () => {
+    const result = quoteSchema.safeParse(valid);
+    expect(result.success).toBe(true);
+    expect(new URL(quoteUrl(valid)).searchParams.get("text")).toContain("Cupom de desconto: Não informado");
+  });
   it("rejeita telefone inválido", () => expect(quoteSchema.safeParse({ ...valid, phone: "abc" }).success).toBe(false));
   it("rejeita quantidade fracionada", () => expect(quoteSchema.safeParse({ ...valid, quantity: 1.5 }).success).toBe(false));
   it("rejeita categoria não prevista", () => expect(quoteSchema.safeParse({ ...valid, category: "Outra" }).success).toBe(false));

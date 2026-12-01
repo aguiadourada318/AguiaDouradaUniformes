@@ -12,3 +12,5 @@
 - [x] Novo slogan no banner e rodapé com Contato (endereço, WhatsApp, Instagram, horário) e mapa do Google
 - [x] Incluir horário de sábado (08h às 12h) no rodapé
 - [x] Remover o fundo das quatro fotos dos Corta-Ventos e conferir o resultado na página
+- [x] Adicionar campo opcional de cupom de desconto ao orçamento e à mensagem do WhatsApp
+- [x] Explicar o uso de fotos de clientes e a inclusão de mais avaliações reais do Google
