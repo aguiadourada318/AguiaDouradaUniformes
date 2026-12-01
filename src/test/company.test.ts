@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { contact, openingHours } from "@/lib/company";
+import { contact, openingHours, reviews } from "@/lib/company";
 it("informa os dois períodos de segunda a sexta", () => {
   expect(openingHours.find((entry) => entry.days === "Segunda a sexta")?.periods).toBe("08h às 12h · 13h às 18h");
 });
@@ -19,4 +19,24 @@ it("aponta o mapa para o ponto oficial da fábrica", () => {
   expect(contact.mapUrl).toBe("https://maps.app.goo.gl/nv6YSatuDArwxLuB6");
   expect(contact.mapEmbedUrl).toContain("output=embed");
   expect(contact.mapEmbedUrl).toContain("-27.5414976,-48.6406757");
+});
+it("publica as nove avaliações escritas recuperadas do Google", () => {
+  expect(reviews.map((review) => review.name)).toEqual([
+    "Eloir Koglin",
+    "Thaís Sousa",
+    "Eduardo Alves",
+    "Bruna Cristina Oliveira",
+    "Vany Silva",
+    "Paulo Henrique",
+    "Rui Silva",
+    "Josi Manutenção",
+    "Uitajuci dias da costa",
+  ]);
+});
+it("usa uma foto pública e o comentário original em cada avaliação", () => {
+  for (const review of reviews) {
+    expect(review.photo).toContain("/__l5e/assets-v1/");
+    expect(review.text.length).toBeGreaterThan(0);
+    expect(review.text).not.toContain("(Translated by Google)");
+  }
 });

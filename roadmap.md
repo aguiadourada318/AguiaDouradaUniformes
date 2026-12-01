@@ -15,3 +15,4 @@
 - [x] Adicionar campo opcional de cupom de desconto ao orçamento e à mensagem do WhatsApp
 - [x] Explicar o uso de fotos de clientes e a inclusão de mais avaliações reais do Google
 - [x] Confirmar o perfil da Águia Dourada pelo link enviado e recuperar suas 10 avaliações no Google
+- [x] Publicar as nove avaliações escritas com as fotos públicas dos autores
