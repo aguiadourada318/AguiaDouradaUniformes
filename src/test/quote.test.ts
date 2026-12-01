@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { quoteUrl, quoteSchema, whatsappUrl } from "@/lib/quote";
+import { minimumOrder, quoteUrl, quoteSchema, whatsappUrl } from "@/lib/quote";
 const valid = { name: "Empresa Exemplo", phone: "(48) 98837-4819", category: "Camisas Polo", quantity: 50, notes: "Cor verde & estampa frontal" };
 describe("Orçamento pelo WhatsApp", () => {
   it("usa o número oficial informado", () => expect(new URL(whatsappUrl()).pathname).toBe("/5548988374819"));
@@ -22,5 +22,12 @@ describe("Orçamento pelo WhatsApp", () => {
   });
   it("rejeita telefone inválido", () => expect(quoteSchema.safeParse({ ...valid, phone: "abc" }).success).toBe(false));
   it("rejeita quantidade fracionada", () => expect(quoteSchema.safeParse({ ...valid, quantity: 1.5 }).success).toBe(false));
+  it("exige o pedido mínimo de 10 peças", () => {
+    expect(minimumOrder).toBe(10);
+    const short = quoteSchema.safeParse({ ...valid, quantity: 9 });
+    expect(short.success).toBe(false);
+    expect(short.error?.issues[0]?.message).toBe("O pedido mínimo é de 10 peças.");
+    expect(quoteSchema.safeParse({ ...valid, quantity: 10 }).success).toBe(true);
+  });
   it("rejeita categoria não prevista", () => expect(quoteSchema.safeParse({ ...valid, category: "Outra" }).success).toBe(false));
 });

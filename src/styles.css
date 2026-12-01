@@ -57,6 +57,7 @@
 .hero h1 { font-size: 52px; font-weight: 750; line-height: 1.16; max-width: 680px; margin: 23px 0; }
 .hero-tagline { display: block; margin-top: 14px; font-size: 30px; line-height: 1.3; font-weight: 650; }
 .hero-description { color: var(--hero-muted); font-size: 15px; line-height: 1.85; max-width: 460px; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 7px 14px; border-radius: 99px; border: 1px solid color-mix(in oklch, var(--gold) 42%, transparent); background: color-mix(in oklch, var(--gold) 12%, transparent); color: var(--gold); font-size: 11px; font-weight: 650; }
 .hero-cta { margin-top: 29px; min-height: 52px; padding: 14px 24px; font-size: 13px; }
 .hero-footnote { display: flex; gap: 7px; align-items: center; color: var(--hero-muted); font-size: 11px; margin-top: 17px; }
 .hero-stamp { position: absolute; bottom: 30px; right: 0; display: flex; gap: 12px; align-items: center; font-size: 11px; color: var(--hero-foreground); }
@@ -68,6 +69,7 @@
 .section { padding-block: 78px; }
 .section h2 { font-size: 34px; line-height: 1.25; font-weight: 750; margin-top: 12px; }
 .section-intro { font-size: 13px; line-height: 1.8; color: var(--muted-foreground); margin-top: 12px; max-width: 480px; }
+.min-order-note { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; color: var(--gold-ink); }
 .product-card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card); }
 .product-media { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--card); border-bottom: 1px solid var(--border); }
 .product-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 18px; transition: opacity .4s, transform .5s; }
@@ -126,6 +128,7 @@ textarea.field { height: 106px; resize: vertical; }
  .hero h1 { font-size: 34px; max-width: 430px; line-height: 1.2; }
  .hero-tagline { font-size: 22px; }
  .hero-description { font-size: 14px; max-width: 350px; }
+ .hero-badge { font-size: 10px; padding: 6px 12px; }
  .hero-cta { padding-inline: 16px; font-size: 12px; width: 100%; max-width: 350px; white-space: normal; }
  .hero-stamp { display: none; }
  .benefits { padding-block: 24px; }
