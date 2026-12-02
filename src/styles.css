@@ -58,7 +58,7 @@
 .hero-tagline { display: block; margin-top: 14px; font-size: 30px; line-height: 1.3; font-weight: 650; }
 .hero-description { color: var(--hero-muted); font-size: 15px; line-height: 1.85; max-width: 460px; }
 .hero-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 7px 14px; border-radius: 99px; border: 1px solid color-mix(in oklch, var(--gold) 42%, transparent); background: color-mix(in oklch, var(--gold) 12%, transparent); color: var(--gold); font-size: 11px; font-weight: 650; }
-.hero-cta { margin-top: 29px; min-height: 52px; padding: 14px 24px; font-size: 13px; }
+.hero-cta { display: flex; width: fit-content; margin-top: 29px; min-height: 52px; padding: 14px 24px; font-size: 13px; }
 .hero-footnote { display: flex; gap: 7px; align-items: center; color: var(--hero-muted); font-size: 11px; margin-top: 17px; }
 .hero-stamp { position: absolute; bottom: 30px; right: 0; display: flex; gap: 12px; align-items: center; font-size: 11px; color: var(--hero-foreground); }
 .benefits { border-bottom: 1px solid var(--border); padding-block: 31px; }
