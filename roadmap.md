@@ -17,3 +17,4 @@
 - [x] Confirmar o perfil da Águia Dourada pelo link enviado e recuperar suas 10 avaliações no Google
 - [x] Publicar as nove avaliações escritas com as fotos públicas dos autores
 - [x] Mostrar que o pedido mínimo é de 10 unidades no site e no orçamento
+- [x] Permitir vários tipos de peça no orçamento e conferir o envio pelo WhatsApp

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { minimumOrder, quoteUrl, quoteSchema, whatsappUrl } from "@/lib/quote";
-const valid = { name: "Empresa Exemplo", phone: "(48) 98837-4819", category: "Camisas Polo", quantity: 50, notes: "Cor verde & estampa frontal" };
+const valid = { name: "Empresa Exemplo", phone: "(48) 98837-4819", category: ["Camisas Polo"], quantity: 50, notes: "Cor verde & estampa frontal" };
 describe("Orçamento pelo WhatsApp", () => {
   it("usa o número oficial informado", () => expect(new URL(whatsappUrl()).pathname).toBe("/5548988374819"));
   it("inclui todos os dados em uma mensagem codificada", () => {
@@ -29,5 +29,11 @@ describe("Orçamento pelo WhatsApp", () => {
     expect(short.error?.issues[0]?.message).toBe("O pedido mínimo é de 10 peças.");
     expect(quoteSchema.safeParse({ ...valid, quantity: 10 }).success).toBe(true);
   });
-  it("rejeita categoria não prevista", () => expect(quoteSchema.safeParse({ ...valid, category: "Outra" }).success).toBe(false));
+  it("permite vários tipos de peça e envia todos pelo WhatsApp", () => {
+    const input = { ...valid, category: ["Camisetas", "Camisas Polo", "Jaquetas"] };
+    expect(quoteSchema.safeParse(input).success).toBe(true);
+    expect(new URL(quoteUrl(input)).searchParams.get("text")).toContain("Tipo de peça: Camisetas, Camisas Polo, Jaquetas");
+  });
+  it("exige pelo menos um tipo de peça", () => expect(quoteSchema.safeParse({ ...valid, category: [] }).success).toBe(false));
+  it("rejeita categoria não prevista entre as selecionadas", () => expect(quoteSchema.safeParse({ ...valid, category: ["Camisas Polo", "Outra"] }).success).toBe(false));
 });
