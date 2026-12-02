@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { categories, minimumOrder, quoteSchema, quoteUrl, whatsappUrl } from "@/lib/quote";
 import { contact, reviews } from "@/lib/company";
-import { catalog, lookbook } from "@/lib/catalog";
+import { catalog, lookbook, type Product } from "@/lib/catalog";
 import hero from "@/assets/uniform-hero-official.asset.json";
 import logo from "@/assets/aguia-dourada-logo.png.asset.json";
 
@@ -59,7 +59,7 @@ function Index() {
       <section className="section" id="produtos"><div className="site-container"><div className="flex flex-wrap items-end justify-between gap-5"><div><div className="eyebrow"><span className="eyebrow-line"/>Catálogo de produção própria</div><h2>Nossos produtos</h2><p className="section-intro">Escolha uma categoria e encontre a peça ideal para<br className="hidden sm:block"/> vestir sua equipe com conforto e identidade.</p></div><div className="flex flex-col items-start gap-3 pb-1 sm:items-end"><span className="min-order-note"><Check className="size-4"/>Pedidos a partir de {minimumOrder} unidades</span><a href="#orcamento" className="flex items-center gap-2 text-xs font-semibold">Pedir orçamento<ArrowDown className="size-4 text-gold"/></a></div></div>
         <div className="category-tabs" role="tablist" aria-label="Categorias de produtos">{catalog.map((category) => <button key={category.name} type="button" role="tab" id={`tab-${category.name}`} aria-selected={category.name === current.name} aria-controls="painel-produtos" className="category-tab" onClick={() => setActiveCategory(category.name)}><span>{category.name}</span><small>{category.products.length + category.alsoAvailable.length} modelos</small></button>)}</div>
         <div id="painel-produtos" role="tabpanel" aria-labelledby={`tab-${current.name}`} className="mt-8"><div className="mb-6 flex flex-wrap items-baseline justify-between gap-2"><h3 className="text-2xl font-bold">{current.name}</h3><p className="text-xs text-muted-foreground">{current.tagline}</p></div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{current.products.map((product) => { const full = `${product.name} · ${product.detail}`; return <article className="product-card flex flex-col" key={full}><div className="product-media"><img src={product.photos[0]} alt={full} className="product-photo" loading="lazy"/>{product.photos[1] && <img src={product.photos[1]} alt="" aria-hidden="true" className="product-photo product-photo-alt" loading="lazy"/>}{product.photos.length > 1 && <span className="product-count">{product.photos.length} fotos</span>}</div><div className="product-copy flex flex-1 flex-col"><h3>{product.name} <span className="product-fabric">{product.detail}</span></h3>{product.description && <p>{product.description}</p>}<Button variant="quote" className="mt-auto h-10 w-full justify-between text-xs" onClick={() => selectCategory(current.name, full)}>Solicite Orçamento<ArrowRight/></Button></div></article>; })}</div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{current.products.map((product) => <ProductCard key={`${product.name}-${product.detail}`} product={product} categoryName={current.name} onSelect={selectCategory} />)}</div>
           {current.alsoAvailable.length > 0 && <div className="also-available"><h4>Também disponível em {current.name.toLowerCase()}</h4><ul>{current.alsoAvailable.map((item) => <li key={item}><Check className="size-3.5 shrink-0 text-gold"/>{item}</li>)}</ul><Button variant="quote" className="mt-5 h-10 text-xs" onClick={() => selectCategory(current.name)}>Consultar outro modelo<ArrowRight/></Button></div>}
         </div></div></section>
       <section className="section bg-secondary" id="galeria"><div className="site-container"><div><div className="eyebrow"><span className="eyebrow-line"/>Detalhes que fazem a diferença</div><h2>Qualidade em cada peça</h2><p className="section-intro">Peças produzidas pela Águia Dourada, vestidas no dia a dia.</p></div><div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4" data-testid="gallery">{lookbook.map((item) => <div key={item.alt} className="gallery-item"><img src={item.image} alt={item.alt} loading="lazy" className="gallery-photo object-top"/></div>)}</div></div></section>
@@ -69,4 +69,28 @@ function Index() {
     <footer className="footer"><div className="site-container"><div className="grid gap-9 pb-10 md:grid-cols-[1.15fr_1fr_1.2fr]"><div><Brand footer/><p className="mt-5 max-w-72 text-xs leading-6">Roupas e uniformes personalizados.<br/>Qualidade, identidade e cuidado em cada costura.</p><p className="mt-4 flex items-center gap-2 text-xs"><MapPin className="size-4 text-gold"/>São José · Santa Catarina</p></div><div><h3 className="mb-5 text-xs font-bold">Contato</h3><div className="footer-contact"><p className="flex items-start gap-2"><MapPin className="size-4 shrink-0 text-gold"/><span>{contact.address}<br/>{contact.city}</span></p><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2"><WhatsAppIcon className="size-4"/>{contact.phone}</a><a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2"><Instagram className="size-4"/>{contact.instagram}</a>{contact.hours.map((hour) => <p key={hour} className="flex items-center gap-2"><Clock3 className="size-4 text-gold"/>{hour}</p>)}</div></div><div><h3 className="mb-5 text-xs font-bold">Localização</h3><iframe className="footer-map" title="Mapa de localização da Águia Dourada em São José, SC" src={contact.mapEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/><a href={contact.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center gap-2 text-xs">Ver no Google Maps<ArrowRight className="size-3.5 text-gold"/></a></div></div><div className="footer-bottom flex flex-wrap justify-between gap-3 border-t border-hero-muted/20 py-5 text-[10px] text-hero-muted"><span>© 2026 Águia Dourada Confecções e Uniformes. Todos os direitos reservados.</span><span>Feito com cuidado. Do tecido à entrega.</span></div></div></footer>
     <Button variant="whatsapp" asChild className="floating-whatsapp" title="Conversar pelo WhatsApp"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp"><WhatsAppIcon className="size-7"/></a></Button>
   </>;
+}
+
+function ProductCard({ product, categoryName, onSelect }: { product: Product; categoryName: string; onSelect: (category: string, full: string) => void }) {
+  const [index, setIndex] = useState(0);
+  const full = `${product.name} · ${product.detail}`;
+  const active = product.photos[index] ?? product.photos[0] ?? "";
+  return (
+    <article className="product-card flex flex-col">
+      <div className="product-media">
+        <img src={active} alt={full} className="product-photo" loading="lazy"/>
+        {product.photos.length > 1 && <>
+          <span className="product-count">{product.photos.length} fotos</span>
+          <div className="product-dots" role="group" aria-label="Escolher foto">
+            {product.photos.map((src, i) => <button key={i} type="button" className="product-dot" aria-label={`Foto ${i + 1} de ${product.photos.length}`} aria-current={i === index} onClick={() => setIndex(i)}/>)}
+          </div>
+        </>}
+      </div>
+      <div className="product-copy flex flex-1 flex-col">
+        <h3>{product.name} <span className="product-fabric">{product.detail}</span></h3>
+        {product.description && <p>{product.description}</p>}
+        <Button variant="quote" className="mt-auto h-10 w-full justify-between text-xs" onClick={() => onSelect(categoryName, full)}>Solicite Orçamento<ArrowRight/></Button>
+      </div>
+    </article>
+  );
 }
