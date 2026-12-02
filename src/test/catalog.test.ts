@@ -9,6 +9,12 @@ function product(detail: string) {
   return item;
 }
 
+function productNamed(name: string, detail: string) {
+  const item = camisetas?.products.find((p) => p.name === name && p.detail === detail);
+  if (!item) throw new Error(`Produto ausente: ${name} ${detail}`);
+  return item;
+}
+
 describe("catálogo de camisetas", () => {
   it("mostra duas fotos na Camiseta Manga Curta Malha 100% Algodão", () => {
     const photos = product("Malha 100% Algodão").photos;
@@ -26,6 +32,13 @@ describe("catálogo de camisetas", () => {
     const photos = product("Malha Dry Fit sem Elastano").photos;
     expect(photos).toHaveLength(2);
     expect(photos[1]).toContain("camiseta-dryfit-2");
+  });
+
+  it("mostra quatro fotos na Camiseta Baby Look Manga Curta Malha 100% Algodão", () => {
+    const photos = productNamed("Camiseta Baby Look Manga Curta", "Malha 100% Algodão").photos;
+    expect(photos).toHaveLength(4);
+    expect(photos[1]).toContain("babylook-algodao-2");
+    expect(photos[3]).toContain("babylook-algodao-4");
   });
 
   it("mantém as duas fotos na Camiseta Manga Curta Malha Dry Fit com Elastano", () => {
