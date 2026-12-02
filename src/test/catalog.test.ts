@@ -22,7 +22,13 @@ describe("catálogo de camisetas", () => {
     expect(photos[1]).toContain("camiseta-pp-detalhes");
   });
 
-  it("mostra duas fotos na Camiseta Manga Curta Malha Dry Fit com Elastano", () => {
+  it("mostra duas fotos na Camiseta Manga Curta Malha Dry Fit sem Elastano", () => {
+    const photos = product("Malha Dry Fit sem Elastano").photos;
+    expect(photos).toHaveLength(2);
+    expect(photos[1]).toContain("camiseta-dryfit-2");
+  });
+
+  it("mantém as duas fotos na Camiseta Manga Curta Malha Dry Fit com Elastano", () => {
     const photos = product("Malha Dry Fit com Elastano").photos;
     expect(photos).toHaveLength(2);
     expect(photos[1]).toContain("camiseta-dryfit-elastano-costas");

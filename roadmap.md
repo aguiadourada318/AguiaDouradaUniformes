@@ -21,3 +21,4 @@
 - [x] Incluir a foto enviada na Camiseta Manga Curta Malha PP 100% Poliéster e conferir na página
 - [x] Incluir a foto enviada na Camiseta Manga Curta Malha 100% Algodão e conferir na página
 - [x] Incluir a foto enviada na Camiseta Manga Curta Malha Dry Fit com Elastano e conferir na página
+- [x] Incluir a foto enviada na Camiseta Manga Curta Malha Dry Fit sem Elastano e conferir na página
