@@ -31,6 +31,14 @@ describe("catálogo de camisas polo", () => {
     expect(photos[2]).toContain("polo-pv-detalhe");
     expect(photos[3]).toContain("polo-pv-modelo");
   });
+
+  it("mostra quatro fotos na Camisa Polo Manga Curta Malha Piquet, com a foto da mulher por último", () => {
+    const photos = polo("Malha Piquet").photos;
+    expect(photos).toHaveLength(4);
+    expect(photos[1]).toContain("polo-piquet-costas");
+    expect(photos[2]).toContain("polo-piquet-detalhe");
+    expect(photos[3]).toContain("polo-piquet-modelo");
+  });
 });
 
 describe("catálogo de camisetas", () => {
