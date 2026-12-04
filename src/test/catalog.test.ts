@@ -23,6 +23,22 @@ function polo(detail: string) {
   return item;
 }
 
+const sociais = catalog.find((category) => category.name === "Camisas Sociais");
+
+function camisete(detail: string) {
+  const item = sociais?.products.find((p) => p.name === "Camisete Social Feminina Manga Curta" && p.detail === detail);
+  if (!item) throw new Error(`Camisete ausente: ${detail}`);
+  return item;
+}
+
+describe("catálogo de camisas sociais", () => {
+  it("mostra três fotos na Camisete Social Feminina Manga Curta Malha Gabardine", () => {
+    const photos = camisete("Malha Gabardine").photos;
+    expect(photos).toHaveLength(3);
+    expect(photos[2]).toContain("camisete-gabardine-3");
+  });
+});
+
 describe("catálogo de camisas polo", () => {
   it("mostra quatro fotos na Camisa Polo Manga Curta Malha PV, com a foto da mulher por último", () => {
     const photos = polo("Malha PV").photos;

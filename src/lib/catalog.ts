@@ -45,7 +45,7 @@ export const catalog: Category[] = [
     tagline: "Camisas masculinas e camisetes femininas",
     products: [
       { name: "Camisete Social Feminina Manga Curta", detail: "Malha 100% Algodão", photos: [photo("camisete-algodao-modelo"), photo("camisete-algodao-costas")] },
-      { name: "Camisete Social Feminina Manga Curta", detail: "Malha Gabardine", photos: [photo("camisete-gabardine-2"), photo("camisete-gabardine-1")] },
+      { name: "Camisete Social Feminina Manga Curta", detail: "Malha Gabardine", photos: [photo("camisete-gabardine-2"), photo("camisete-gabardine-1"), photo("camisete-gabardine-3")] },
     ],
     alsoAvailable: ["Malha Tricoline com Elastano"],
   },
