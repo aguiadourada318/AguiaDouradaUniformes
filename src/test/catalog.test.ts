@@ -15,6 +15,24 @@ function productNamed(name: string, detail: string) {
   return item;
 }
 
+const polos = catalog.find((category) => category.name === "Camisas Polo");
+
+function polo(detail: string) {
+  const item = polos?.products.find((p) => p.detail === detail);
+  if (!item) throw new Error(`Polo ausente: ${detail}`);
+  return item;
+}
+
+describe("catálogo de camisas polo", () => {
+  it("mostra quatro fotos na Camisa Polo Manga Curta Malha PV, com a foto da mulher por último", () => {
+    const photos = polo("Malha PV").photos;
+    expect(photos).toHaveLength(4);
+    expect(photos[1]).toContain("polo-pv-costas");
+    expect(photos[2]).toContain("polo-pv-detalhe");
+    expect(photos[3]).toContain("polo-pv-modelo");
+  });
+});
+
 describe("catálogo de camisetas", () => {
   it("mostra duas fotos na Camiseta Manga Curta Malha 100% Algodão", () => {
     const photos = product("Malha 100% Algodão").photos;

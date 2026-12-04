@@ -35,7 +35,7 @@ export const catalog: Category[] = [
     name: "Camisas Polo",
     tagline: "Malha PV, piquet, Dry Fit e algodão",
     products: [
-      { name: "Camisa Polo Manga Curta", detail: "Malha PV", photos: [photo("polo-pv"), photo("polo-pv-modelo")], description: "Camisa polo em malha PV, ideal para uniformes empresariais e profissionais. Seu visual alinhado combina praticidade e versatilidade, proporcionando uma apresentação elegante para sua equipe." },
+      { name: "Camisa Polo Manga Curta", detail: "Malha PV", photos: [photo("polo-pv"), photo("polo-pv-costas"), photo("polo-pv-detalhe"), photo("polo-pv-modelo")], description: "Camisa polo em malha PV, ideal para uniformes empresariais e profissionais. Seu visual alinhado combina praticidade e versatilidade, proporcionando uma apresentação elegante para sua equipe." },
       { name: "Camisa Polo Manga Curta", detail: "Malha Piquet", photos: [photo("polo-piquet"), photo("polo-piquet-modelo")], description: "Camisa polo em malha piquet, com textura característica e visual clássico. Ideal para uniformes corporativos, recepção, comércio e atendimento, valorizando a imagem profissional da sua empresa." },
     ],
     alsoAvailable: ["Camisa Polo Manga Curta · Malha Dry Fit", "Camisa Polo Manga Curta · Malha 100% Algodão", "Camisa Polo Manga Longa · Malha PV", "Camisa Polo Manga Longa · Malha Piquet", "Camisa Polo Manga Longa · Malha Dry Fit"],
