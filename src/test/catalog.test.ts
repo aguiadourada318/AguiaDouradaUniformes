@@ -46,4 +46,12 @@ describe("catálogo de camisetas", () => {
     expect(photos).toHaveLength(2);
     expect(photos[1]).toContain("camiseta-dryfit-elastano-costas");
   });
+
+  it("mostra quatro fotos na Camiseta Manga Longa Malha PV", () => {
+    const photos = productNamed("Camiseta Manga Longa", "Malha PV").photos;
+    expect(photos).toHaveLength(4);
+    expect(photos[1]).toContain("camiseta-ml-pv-2");
+    expect(photos[2]).toContain("camiseta-ml-pv-3");
+    expect(photos[3]).toContain("camiseta-ml-pv-4");
+  });
 });
