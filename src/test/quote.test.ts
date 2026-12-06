@@ -1,7 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { minimumOrder, quoteUrl, quoteSchema, whatsappUrl } from "@/lib/quote";
+import { minimumOrder, quoteErrors, quoteMissingFields, quoteUrl, quoteSchema, whatsappUrl } from "@/lib/quote";
 const valid = { name: "Empresa Exemplo", phone: "(48) 98837-4819", category: ["Camisas Polo"], quantity: 50, notes: "Cor verde & estampa frontal" };
+const empty = { name: "", phone: "", category: [], quantity: "", coupon: "", notes: "" };
 describe("Orçamento pelo WhatsApp", () => {
+  it("aponta os quatro campos obrigatórios quando o formulário está vazio", () => {
+    expect(quoteErrors(empty)).toEqual({
+      name: "Informe seu nome ou empresa.",
+      phone: "Informe um WhatsApp válido com DDD.",
+      category: "Selecione pelo menos um tipo de peça.",
+      quantity: "Informe a quantidade desejada.",
+    });
+    expect(quoteMissingFields(empty)).toEqual(["Nome / Empresa", "WhatsApp", "Tipo de peça", "Quantidade estimada"]);
+  });
+  it("libera o envio somente com todos os dados obrigatórios preenchidos", () => {
+    expect(quoteErrors(valid)).toEqual({});
+    expect(quoteMissingFields(valid)).toEqual([]);
+    expect(quoteMissingFields({ ...valid, quantity: 5 })).toEqual(["Quantidade estimada"]);
+  });
   it("identifica a origem do contato nos botões e no formulário", () => {
     for (const url of [whatsappUrl(), quoteUrl(valid)]) {
       expect(new URL(url).searchParams.get("text")).toMatch(/^Olá, vim do site e gostaria de fazer um orçamento\./);

@@ -99,6 +99,7 @@
 .field:focus { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in oklch, var(--primary) 15%, transparent); }
 textarea.field { height: 106px; resize: vertical; }
 .field-error { font-size: 13px; margin-top: 5px; color: var(--destructive); }
+.quote-required { display: flex; align-items: center; gap: 9px; padding: 11px 14px; border-radius: 6px; border: 1px solid color-mix(in oklch, var(--gold) 45%, var(--border)); background: var(--gold-soft); color: var(--gold-ink); font-size: 14px; font-weight: 700; line-height: 1.45; }
 .quote-section { background: var(--secondary); border-block: 1px solid var(--border); }
 .quote-point { display: flex; gap: 10px; align-items: center; font-size: 16px; font-weight: 600; margin-top: 17px; }
 .quote-point svg { color: var(--gold); width: 17px; }
