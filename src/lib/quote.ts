@@ -13,11 +13,11 @@ export const quoteSchema = z.object({
   notes: z.string().trim().max(1000, "Use até 1.000 caracteres."),
 });
 export type Quote = z.infer<typeof quoteSchema>;
-export function whatsappUrl(message = "Olá! Gostaria de solicitar um orçamento para roupas e uniformes personalizados.") {
+export function whatsappUrl(message = "Olá, vim do site e gostaria de fazer um orçamento.") {
   const text = z.string().trim().min(1).max(2000).parse(message);
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 export function quoteUrl(input: unknown) {
   const quote = quoteSchema.parse(input);
-  return whatsappUrl(["Olá, Águia Dourada! Gostaria de solicitar um orçamento.", "", `Nome / Empresa: ${quote.name}`, `WhatsApp: ${quote.phone}`, `Tipo de peça: ${quote.category.join(", ")}`, `Quantidade estimada: ${quote.quantity} peças`, `Cupom de desconto: ${quote.coupon || "Não informado"}`, `Observações: ${quote.notes || "Não informadas"}`].join("\n"));
+  return whatsappUrl(["Olá, vim do site e gostaria de fazer um orçamento.", "", `Nome / Empresa: ${quote.name}`, `WhatsApp: ${quote.phone}`, `Tipo de peça: ${quote.category.join(", ")}`, `Quantidade estimada: ${quote.quantity} peças`, `Cupom de desconto: ${quote.coupon || "Não informado"}`, `Observações: ${quote.notes || "Não informadas"}`].join("\n"));
 }

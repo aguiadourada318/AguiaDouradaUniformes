@@ -2,6 +2,11 @@ import { describe, expect, it } from "vitest";
 import { minimumOrder, quoteUrl, quoteSchema, whatsappUrl } from "@/lib/quote";
 const valid = { name: "Empresa Exemplo", phone: "(48) 98837-4819", category: ["Camisas Polo"], quantity: 50, notes: "Cor verde & estampa frontal" };
 describe("Orçamento pelo WhatsApp", () => {
+  it("identifica a origem do contato nos botões e no formulário", () => {
+    for (const url of [whatsappUrl(), quoteUrl(valid)]) {
+      expect(new URL(url).searchParams.get("text")).toMatch(/^Olá, vim do site e gostaria de fazer um orçamento\./);
+    }
+  });
   it("usa o número oficial informado", () => expect(new URL(whatsappUrl()).pathname).toBe("/5548988374819"));
   it("inclui todos os dados em uma mensagem codificada", () => {
     const text = new URL(quoteUrl(valid)).searchParams.get("text");
