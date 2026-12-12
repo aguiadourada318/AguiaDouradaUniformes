@@ -22,7 +22,7 @@ it("aponta o mapa para o ponto oficial da fábrica", () => {
 });
 it("publica as nove avaliações escritas recuperadas do Google", () => {
   expect(reviews.map((review) => review.name)).toEqual([
-    "Eloir Koglin",
+    "Romulo Conrado",
     "Thaís Sousa",
     "Eduardo Alves",
     "Bruna Cristina Oliveira",
@@ -39,4 +39,11 @@ it("usa uma foto pública e o comentário original em cada avaliação", () => {
     expect(review.text.length).toBeGreaterThan(0);
     expect(review.text).not.toContain("(Translated by Google)");
   }
+});
+it("substitui Eloir pela avaliação mais recente de Romulo Conrado", () => {
+  expect(reviews.some((review) => /eloir/i.test(review.name))).toBe(false);
+  expect(reviews.find((review) => review.name === "Romulo Conrado")).toMatchObject({
+    photo: expect.stringContaining("/romulo-conrado.jpg"),
+    text: "Foi muito atenciosos. Muito claros na negociação. Gostamos muuuiiito e futuramente faremos mais projetos com eles.",
+  });
 });

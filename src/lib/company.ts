@@ -10,7 +10,7 @@ export const openingHours = [
   { days: "Sábado", periods: "08h às 12h" },
 ];
 export const reviews = [
-  { name: "Eloir Koglin", initials: "EK", photo: reviewPhoto("eloir-koglin"), text: "Equipe conta com excelente atendimento, rápido e eficiente, com produtos de ótima qualidade e excelente acabamento. Parabéns 👏🏻" },
+  { name: "Romulo Conrado", initials: "RC", photo: reviewPhoto("romulo-conrado"), text: "Foi muito atenciosos. Muito claros na negociação. Gostamos muuuiiito e futuramente faremos mais projetos com eles." },
   { name: "Thaís Sousa", initials: "TS", photo: reviewPhoto("thais-sousa"), text: "Excelente trabalho, acabamento perfeito, entrega rápida e custo benefício muito bom! 👏🏽👏🏽👏🏽 Eu recomendo muito o serviço da empresa!!!" },
   { name: "Eduardo Alves", initials: "EA", photo: reviewPhoto("eduardo-alves"), text: "muito bom, atendimento nota 10 e produtos de excelentissima qualidade, recomendo, pode fazer sem medo, adorei!" },
   { name: "Bruna Cristina Oliveira", initials: "BC", photo: reviewPhoto("bruna-cristina-oliveira"), text: "Sou cliente faz anos e indico com segurança" },

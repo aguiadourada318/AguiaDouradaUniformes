@@ -24,3 +24,4 @@
 - [x] Incluir a foto enviada na Camiseta Manga Curta Malha Dry Fit sem Elastano e conferir na página
 - [x] Incluir as três fotos enviadas na Camiseta Baby Look Manga Curta Malha 100 0X0P+0lgodão e conferir na página
 - [x] Incluir as três fotos enviadas na Camiseta Manga Longa Malha PV e conferir na página
+- [x] Substituir a avaliação de Eloir pela avaliação mais recente de Romulo Conrado, com foto e comentário do Google
