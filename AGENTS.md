@@ -38,3 +38,4 @@ use the editor.
 
 - Keep retouched lookbook images in a separate gallery asset collection, so catalogue source photos remain unchanged.
 - Use the shared RotatingBanner for independent gallery and review rotations; keep pause/manual controls and reduced-motion support so all content remains accessible without autoplay.
+- Keep InstagramPreview as a curated snapshot of verified public post covers with original post links; do not imply automatic feed synchronization without a connected service.
