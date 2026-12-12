@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { minimumOrder, quoteErrors, quoteMissingFields, quoteUrl, quoteSchema, whatsappUrl } from "@/lib/quote";
+import { minimumOrder, quoteErrors, quoteMissingFields, quoteUrl, quoteSchema, whatsappUrl, productQuoteUrl } from "@/lib/quote";
 const valid = { name: "Empresa Exemplo", phone: "(48) 98837-4819", category: ["Camisas Polo"], quantity: 50, notes: "Cor verde & estampa frontal" };
 const empty = { name: "", phone: "", category: [], quantity: "", coupon: "", notes: "" };
 describe("Orçamento pelo WhatsApp", () => {
@@ -56,4 +56,13 @@ describe("Orçamento pelo WhatsApp", () => {
   });
   it("exige pelo menos um tipo de peça", () => expect(quoteSchema.safeParse({ ...valid, category: [] }).success).toBe(false));
   it("rejeita categoria não prevista entre as selecionadas", () => expect(quoteSchema.safeParse({ ...valid, category: ["Camisas Polo", "Outra"] }).success).toBe(false));
+});
+describe("orçamento por produto", () => {
+  it("cita o nome do produto na mensagem do WhatsApp", () => {
+    const url = new URL(productQuoteUrl("Camiseta Polo · Piquet"));
+    const text = url.searchParams.get("text") ?? "";
+    expect(text.startsWith("Olá, vim do site e gostaria de fazer um orçamento.")).toBe(false);
+    expect(text).toContain("Camiseta Polo · Piquet");
+    expect(text.startsWith("Olá, vim do site e gostaria de fazer um orçamento")).toBe(true);
+  });
 });

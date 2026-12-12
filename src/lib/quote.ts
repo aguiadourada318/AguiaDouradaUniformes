@@ -43,3 +43,6 @@ export function quoteUrl(input: unknown) {
   const quote = quoteSchema.parse(input);
   return whatsappUrl(["Olá, vim do site e gostaria de fazer um orçamento.", "", `Nome / Empresa: ${quote.name}`, `WhatsApp: ${quote.phone}`, `Tipo de peça: ${quote.category.join(", ")}`, `Quantidade estimada: ${quote.quantity} peças`, `Cupom de desconto: ${quote.coupon || "Não informado"}`, `Observações: ${quote.notes || "Não informadas"}`].join("\n"));
 }
+export function productQuoteUrl(productName: string) {
+  return whatsappUrl(`Olá, vim do site e gostaria de fazer um orçamento do produto: ${productName.trim()}.`);
+}

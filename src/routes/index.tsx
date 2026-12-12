@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RotatingBanner } from "@/components/rotating-banner";
 import { InstagramPreview } from "@/components/instagram-preview";
-import { categories, minimumOrder, quoteErrors, quoteMissingFields, quoteSchema, quoteUrl, whatsappUrl } from "@/lib/quote";
+import { categories, minimumOrder, quoteErrors, quoteMissingFields, quoteSchema, quoteUrl, productQuoteUrl, whatsappUrl } from "@/lib/quote";
 import { contact, reviews } from "@/lib/company";
 import { catalog, lookbook, type Product } from "@/lib/catalog";
 
@@ -16,8 +16,14 @@ export const Route = createFileRoute("/")({
     { property: "og:title", content: "Águia Dourada | Uniformes Profissionais, Escolares e Eventos" },
     { property: "og:description", content: "Sua marca, nosso compromisso! Roupas e uniformes personalizados em São José, SC. Peça seu orçamento pelo WhatsApp." },
     { property: "og:type", content: "website" },
+    { property: "og:url", content: "https://aguiadouradauniformes.com.br/" },
+    { property: "og:image", content: "https://aguiadouradauniformes.com.br/images/og-aguia-dourada.jpg" },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:locale", content: "pt_BR" },
     { name: "twitter:card", content: "summary_large_image" },
-  ] }), component: Index,
+    { name: "twitter:image", content: "https://aguiadouradauniformes.com.br/images/og-aguia-dourada.jpg" },
+  ], links: [{ rel: "canonical", href: "https://aguiadouradauniformes.com.br/" }] }), component: Index,
 });
 
 function WhatsAppIcon({ className = "size-5" }: { className?: string }) {
@@ -93,7 +99,7 @@ function ProductCard({ product, categoryName, onSelect }: { product: Product; ca
       <div className="product-copy flex flex-1 flex-col">
         <h3>{product.name} <span className="product-fabric">{product.detail}</span></h3>
         {product.description && <p>{product.description}</p>}
-        <Button variant="quote" className="mt-auto h-10 w-full justify-between text-sm" onClick={() => onSelect(categoryName, full)}>Solicite Orçamento<ArrowRight/></Button>
+        <Button variant="quote" asChild className="mt-auto h-10 w-full justify-between text-sm"><a href={productQuoteUrl(full)} target="_blank" rel="noopener noreferrer" onClick={() => onSelect(categoryName, full)} aria-label={`Solicitar orçamento de ${full} pelo WhatsApp`}>Solicite Orçamento<ArrowRight/></a></Button>
       </div>
     </article>
   );
