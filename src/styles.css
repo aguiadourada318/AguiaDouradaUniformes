@@ -138,14 +138,6 @@ textarea.field { height: 106px; resize: vertical; }
 .footer-contact svg { color: var(--gold); width: 16px; height: 16px; flex-shrink: 0; }
 .footer-map { display: block; width: 100%; height: 215px; border: 0; border-radius: 6px; }
 .footer-bottom { padding-right: 78px; }
-.instagram-section { background: var(--gold-soft); border-top: 1px solid var(--border); }
-.instagram-layout { display: grid; align-items: center; gap: 36px; }
-.instagram-profile-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 14px 18px; border-radius: 99px; background: var(--foreground); color: var(--background); font-size: 15px; font-weight: 700; }
-.instagram-note { margin-top: 18px; max-width: 360px; font-size: 14px; line-height: 1.6; color: var(--muted-foreground); }
-.instagram-preview { width: 100%; max-width: 540px; min-width: 0; border: 1px solid var(--border); background: var(--card); border-radius: 12px; overflow: hidden; }
-.instagram-preview iframe { display: block; width: 100%; height: 570px; border: 0; }
-.instagram-fallback { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 16px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 700; }
-@media (min-width: 768px) { .instagram-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
 .mobile-nav { display: none; }
 @media (min-width: 1600px) { .hero { min-height: 650px; } }
 @media (max-width: 1023px) {

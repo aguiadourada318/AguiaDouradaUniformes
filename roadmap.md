@@ -27,4 +27,3 @@
 - [x] Substituir a avaliação de Eloir pela avaliação mais recente de Romulo Conrado, com foto e comentário do Google
 - [x] Transformar galeria e avaliações em banners rotativos separados e verificar computador e celular
 - [x] Remover o fundo da quarta foto da galeria, do modelo com camiseta branca
-- [ ] Incluir prévia do perfil público do Instagram no final da página e conferir a exibição
