@@ -29,3 +29,4 @@
 - [x] Remover o fundo da quarta foto da galeria, do modelo com camiseta branca
 - [x] Incluir prévia de publicações reais do Instagram após as avaliações e conferir os links e telas
 - [x] Hospedar todas as imagens em public/images e usar caminhos /images compatíveis com a Vercel
+- [x] Incluir a tabela de medidas da camiseta unissex manga curta na categoria Camisetas

@@ -40,3 +40,4 @@ use the editor.
 - Keep retouched lookbook images separate from catalogue source photos by using the `e-` filename prefix in `public/images`.
 - Use the shared RotatingBanner for independent gallery and review rotations; keep pause/manual controls and reduced-motion support so all content remains accessible without autoplay.
 - Keep InstagramPreview as a curated snapshot of verified public post covers with original post links; do not imply automatic feed synchronization without a connected service.
+- Size chart values for the unissex short-sleeve tee live in src/lib/size-chart.ts and come verbatim from the measurement guide sent by the client; render them only where that model applies.

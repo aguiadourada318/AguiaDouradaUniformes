@@ -192,3 +192,21 @@ textarea.field { height: 106px; resize: vertical; }
 .faq-item { border: 1px solid var(--border); border-radius: .5rem; padding: 1.25rem; background: var(--background); }
 .faq-item h3 { font-size: 1rem; font-weight: 700; }
 .faq-item p { margin-top: .4rem; font-size: .92rem; line-height: 1.55; color: var(--muted-foreground); }
+
+.size-chart { margin-top: 2rem; border: 1px solid var(--border); border-radius: 8px; background: var(--card); padding: 1.6rem 1.4rem; }
+.size-chart-intro h3 { font-size: 1.45rem; font-weight: 750; margin-top: .5rem; }
+.size-chart-intro p { margin-top: .35rem; font-size: .92rem; line-height: 1.6; color: var(--muted-foreground); max-width: 62ch; }
+.size-chart-body { margin-top: 1.4rem; display: grid; gap: 1.5rem; align-items: center; }
+@media (min-width: 900px) { .size-chart-body { grid-template-columns: 250px minmax(0, 1fr); gap: 2.5rem; } }
+.size-chart-diagram { width: 100%; max-width: 250px; height: auto; margin-inline: auto; }
+.size-chart-shirt { fill: var(--secondary); stroke: var(--muted-foreground); stroke-width: 1.6; stroke-linejoin: round; }
+.size-chart-line { stroke: var(--gold-ink); stroke-width: 1.2; }
+.size-chart-label text { fill: var(--gold-ink); font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: .3px; }
+.size-chart-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+.size-chart-table th[scope="col"] { text-align: left; font-size: .72rem; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; color: var(--muted-foreground); padding: 0 .75rem .25rem; }
+.size-chart-table tbody th { width: 6.5rem; text-align: left; padding-right: .5rem; font-weight: 400; }
+.size-chip { display: inline-flex; min-width: 4.2rem; justify-content: center; padding: .5rem .75rem; border-radius: 6px; font-size: .85rem; font-weight: 800; letter-spacing: .5px; }
+.size-chart-table td { padding: .62rem .75rem; font-size: .95rem; font-weight: 600; color: var(--foreground); background: var(--secondary); white-space: nowrap; }
+.size-chart-table td:first-of-type { border-radius: 6px 0 0 6px; }
+.size-chart-table td:last-of-type { border-radius: 0 6px 6px 0; }
+@media (max-width: 420px) { .size-chart-table td { padding-inline: .5rem; font-size: .88rem; } .size-chip { min-width: 3.4rem; padding-inline: .5rem; } .size-chart-table tbody th { width: 5.2rem; } }

@@ -6,6 +6,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { RotatingBanner } from "@/components/rotating-banner";
 import { InstagramPreview } from "@/components/instagram-preview";
+import { SizeChart } from "@/components/size-chart";
 import { categories, minimumOrder, quoteErrors, quoteMissingFields, quoteSchema, quoteUrl, productQuoteUrl, whatsappUrl } from "@/lib/quote";
 import { contact, reviews } from "@/lib/company";
 import { catalog, lookbook, type Product } from "@/lib/catalog";
@@ -71,6 +72,7 @@ function Index() {
         <div id="painel-produtos" role="tabpanel" aria-labelledby={`tab-${current.name}`} className="mt-8"><div className="mb-6 flex flex-wrap items-baseline justify-between gap-2"><h3 className="text-2xl font-bold">{current.name}</h3><p className="text-sm text-muted-foreground">{current.tagline}</p></div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{current.products.map((product) => <ProductCard key={`${product.name}-${product.detail}`} product={product} categoryName={current.name} onSelect={selectCategory} />)}</div>
           {current.alsoAvailable.length > 0 && <div className="also-available"><h4>Também disponível em {current.name.toLowerCase()}</h4><ul>{current.alsoAvailable.map((item) => <li key={item}><Check className="size-3.5 shrink-0 text-gold"/>{item}</li>)}</ul><Button variant="quote" className="mt-5 h-10 text-sm" onClick={() => selectCategory(current.name)}>Consultar outro modelo<ArrowRight/></Button></div>}
+          {current.name === "Camisetas" && <SizeChart/>}
         </div>
         <aside className="kit-cta"><div><p className="kit-cta-title">Precisa vestir a empresa inteira?</p><p className="kit-cta-text">Montamos orçamentos de kits completos — camisetas, polos, calças, jalecos e mais — com a identidade da sua marca.</p></div><Button variant="outline" asChild className="h-10 shrink-0 text-sm"><a href={whatsappUrl("Olá, vim do site e gostaria de fazer um orçamento de kit completo de uniformes para minha empresa.")} target="_blank" rel="noopener noreferrer">Orçar kit completo<ArrowRight/></a></Button></aside>
         </div></section>
