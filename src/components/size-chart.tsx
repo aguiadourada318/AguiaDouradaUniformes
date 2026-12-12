@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { tshirtSizes } from "@/lib/size-chart";
 
 const lastChip = { background: "#3c3c3c", color: "#fdf9f0" };
@@ -11,11 +12,12 @@ const sizeChips = [
 ];
 
 export function SizeChart({ className = "" }: { className?: string }) {
+  const titleId = useId();
   return (
-    <section className={`size-chart${className ? ` ${className}` : ""}`} aria-labelledby="size-chart-title">
+    <section className={`size-chart${className ? ` ${className}` : ""}`} aria-labelledby={titleId}>
       <div className="size-chart-intro">
         <div className="eyebrow"><span className="eyebrow-line" />Guia de medidas</div>
-        <h3 id="size-chart-title">Camiseta unissex · manga curta</h3>
+        <h3 id={titleId}>Camiseta unissex · manga curta</h3>
         <p>Medidas da peça pronta, em centímetros. Confira altura, largura e manga do seu tamanho antes de fechar o pedido.</p>
       </div>
       <div className="size-chart-body">
@@ -65,6 +67,7 @@ export function SizeChart({ className = "" }: { className?: string }) {
           </tbody>
         </table>
       </div>
+      <p className="size-chart-note">As medidas da peça pronta podem variar em até 5%.</p>
     </section>
   );
 }

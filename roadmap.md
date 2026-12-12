@@ -30,3 +30,5 @@
 - [x] Incluir prévia de publicações reais do Instagram após as avaliações e conferir os links e telas
 - [x] Hospedar todas as imagens em public/images e usar caminhos /images compatíveis com a Vercel
 - [x] Incluir a tabela de medidas da camiseta unissex manga curta na categoria Camisetas
+- [x] Levar a tabela de medidas para um modal aberto pelo botão "Ver medidas" em cada camiseta manga curta
+- [x] Avisar na tabela que as medidas podem variar em até 5%

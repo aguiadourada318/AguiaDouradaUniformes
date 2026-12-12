@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { ArrowDown, ArrowRight, Check, CheckCheck, Clock3, Factory, Instagram, MapPin, Menu, ShieldCheck, Shirt, Sparkles, Star, Truck, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, CheckCheck, Clock3, Factory, Instagram, MapPin, Menu, Ruler, ShieldCheck, Shirt, Sparkles, Star, Truck, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { RotatingBanner } from "@/components/rotating-banner";
 import { InstagramPreview } from "@/components/instagram-preview";
 import { SizeChart } from "@/components/size-chart";
+import { hasSizeChart } from "@/lib/size-chart";
 import { categories, minimumOrder, quoteErrors, quoteMissingFields, quoteSchema, quoteUrl, productQuoteUrl, whatsappUrl } from "@/lib/quote";
 import { contact, reviews } from "@/lib/company";
 import { catalog, lookbook, type Product } from "@/lib/catalog";
@@ -72,7 +73,6 @@ function Index() {
         <div id="painel-produtos" role="tabpanel" aria-labelledby={`tab-${current.name}`} className="mt-8"><div className="mb-6 flex flex-wrap items-baseline justify-between gap-2"><h3 className="text-2xl font-bold">{current.name}</h3><p className="text-sm text-muted-foreground">{current.tagline}</p></div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{current.products.map((product) => <ProductCard key={`${product.name}-${product.detail}`} product={product} categoryName={current.name} onSelect={selectCategory} />)}</div>
           {current.alsoAvailable.length > 0 && <div className="also-available"><h4>Também disponível em {current.name.toLowerCase()}</h4><ul>{current.alsoAvailable.map((item) => <li key={item}><Check className="size-3.5 shrink-0 text-gold"/>{item}</li>)}</ul><Button variant="quote" className="mt-5 h-10 text-sm" onClick={() => selectCategory(current.name)}>Consultar outro modelo<ArrowRight/></Button></div>}
-          {current.name === "Camisetas" && <SizeChart/>}
         </div>
         <aside className="kit-cta"><div><p className="kit-cta-title">Precisa vestir a empresa inteira?</p><p className="kit-cta-text">Montamos orçamentos de kits completos — camisetas, polos, calças, jalecos e mais — com a identidade da sua marca.</p></div><Button variant="outline" asChild className="h-10 shrink-0 text-sm"><a href={whatsappUrl("Olá, vim do site e gostaria de fazer um orçamento de kit completo de uniformes para minha empresa.")} target="_blank" rel="noopener noreferrer">Orçar kit completo<ArrowRight/></a></Button></aside>
         </div></section>
@@ -95,8 +95,10 @@ function Index() {
 function ProductCard({ product, categoryName, onSelect }: { product: Product; categoryName: string; onSelect: (category: string, full: string) => void }) {
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState(false);
+  const [sizes, setSizes] = useState(false);
   const full = `${product.name} · ${product.detail}`;
   const active = product.photos[index] ?? product.photos[0] ?? "";
+  const showsSizeChart = hasSizeChart(product.name);
   return (
     <article className="product-card flex flex-col">
       <div className="product-media">
@@ -112,6 +114,8 @@ function ProductCard({ product, categoryName, onSelect }: { product: Product; ca
       <div className="product-copy flex flex-1 flex-col">
         <h3>{product.name} <span className="product-fabric">{product.detail}</span></h3>
         {product.description && <p>{product.description}</p>}
+        {showsSizeChart && <Button variant="outline" size="sm" className="mt-4 h-9 w-full justify-center gap-2 text-sm" onClick={() => setSizes(true)}><Ruler className="size-4"/>Ver medidas<ArrowRight/></Button>}
+        <Dialog open={sizes} onOpenChange={setSizes}><DialogContent className="size-chart-dialog max-h-[90vh] overflow-y-auto sm:max-w-3xl"><DialogTitle className="sr-only">Medidas de {full}</DialogTitle><DialogDescription className="sr-only">Tabela de medidas da camiseta unissex manga curta, em centímetros</DialogDescription><SizeChart/></DialogContent></Dialog>
         <Button variant="quote" asChild className="mt-auto h-10 w-full justify-between text-sm"><a href={productQuoteUrl(full)} target="_blank" rel="noopener noreferrer" onClick={() => onSelect(categoryName, full)} aria-label={`Solicitar orçamento de ${full} pelo WhatsApp`}>Solicite Orçamento<ArrowRight/></a></Button>
       </div>
     </article>

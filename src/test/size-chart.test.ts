@@ -1,5 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { tshirtSizes } from "@/lib/size-chart";
+import { catalog } from "@/lib/catalog";
+import { hasSizeChart, tshirtSizes } from "@/lib/size-chart";
+
+const products = catalog.flatMap((category) =>
+  category.products.map((product) => ({ category: category.name, name: product.name, detail: product.detail })),
+);
+
+describe("botão Ver medidas nos cards de produto", () => {
+  it("aparece nas cinco camisetas manga curtas e em mais nenhuma peça", () => {
+    const withChart = products.filter((product) => hasSizeChart(product.name));
+    expect(withChart.map((product) => `${product.category} · ${product.name} · ${product.detail}`)).toEqual([
+      "Camisetas · Camiseta Manga Curta · Malha PV",
+      "Camisetas · Camiseta Manga Curta · Malha PP 100% Poliéster",
+      "Camisetas · Camiseta Manga Curta · Malha 100% Algodão",
+      "Camisetas · Camiseta Manga Curta · Malha Dry Fit com Elastano",
+      "Camisetas · Camiseta Manga Curta · Malha Dry Fit sem Elastano",
+    ]);
+  });
+
+  it("não vale para baby look, manga longa nem peças de outras categorias", () => {
+    expect(products.filter((product) => hasSizeChart(product.name)).some((product) => product.name.includes("Baby Look"))).toBe(false);
+    expect(products.filter((product) => hasSizeChart(product.name)).some((product) => product.name.includes("Manga Longa"))).toBe(false);
+    expect(products.filter((product) => hasSizeChart(product.name)).every((product) => product.category === "Camisetas")).toBe(true);
+  });
+});
 
 describe("guia de medidas da camiseta unissex manga curta", () => {
   it("traz os seis tamanhos informados pela Águia Dourada, na ordem", () => {
