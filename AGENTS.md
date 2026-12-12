@@ -37,3 +37,4 @@ use the editor.
 - Product catalogue (names, descriptions, photos, categories) lives in src/lib/catalog.ts and comes verbatim from the client's catalogue PDF; quote categories derive from it so the form always matches the catalogue.
 
 - Keep retouched lookbook images in a separate gallery asset collection, so catalogue source photos remain unchanged.
+- Use the shared RotatingBanner for independent gallery and review rotations; keep pause/manual controls and reduced-motion support so all content remains accessible without autoplay.
