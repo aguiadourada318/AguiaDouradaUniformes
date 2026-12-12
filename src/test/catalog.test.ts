@@ -1,5 +1,6 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { catalog } from "@/lib/catalog";
+import { catalog, lookbook } from "@/lib/catalog";
 
 const camisetas = catalog.find((category) => category.name === "Camisetas");
 
@@ -95,5 +96,19 @@ describe("catálogo de camisetas", () => {
     expect(photos[1]).toContain("camiseta-ml-pv-2");
     expect(photos[2]).toContain("camiseta-ml-pv-3");
     expect(photos[3]).toContain("camiseta-ml-pv-4");
+  });
+});
+
+describe("imagens públicas do catálogo", () => {
+  it("usa somente arquivos locais existentes nos produtos e na galeria", () => {
+    const photos = [
+      ...catalog.flatMap((category) => category.products.flatMap((item) => item.photos)),
+      ...lookbook.map((item) => item.image),
+    ];
+    expect(photos.length).toBeGreaterThan(50);
+    for (const photo of photos) {
+      expect(photo).toMatch(/^\/images\/[^/]+\.(?:webp|jpg|png)$/);
+      expect(existsSync(`public${photo}`)).toBe(true);
+    }
   });
 });

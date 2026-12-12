@@ -1,8 +1,5 @@
-const reviewPhotos = import.meta.glob<{ url: string }>("../assets/reviews/*.asset.json", { eager: true, import: "default" });
 function reviewPhoto(name: string) {
-  const asset = reviewPhotos[`../assets/reviews/${name}.jpg.asset.json`];
-  if (!asset) throw new Error(`Foto da avaliação ausente: ${name}`);
-  return asset.url;
+  return `/images/${name}.png`;
 }
 
 export const openingHours = [

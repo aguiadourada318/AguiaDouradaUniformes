@@ -28,3 +28,4 @@
 - [x] Transformar galeria e avaliações em banners rotativos separados e verificar computador e celular
 - [x] Remover o fundo da quarta foto da galeria, do modelo com camiseta branca
 - [x] Incluir prévia de publicações reais do Instagram após as avaliações e conferir os links e telas
+- [x] Hospedar todas as imagens em public/images e usar caminhos /images compatíveis com a Vercel

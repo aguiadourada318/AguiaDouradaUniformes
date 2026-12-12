@@ -1,13 +1,10 @@
 import { ArrowUpRight, Instagram, Play } from "lucide-react";
 import { contact } from "@/lib/company";
-import first from "@/assets/instagram/publicacao-1.jpg.asset.json";
-import second from "@/assets/instagram/publicacao-2.jpg.asset.json";
-import third from "@/assets/instagram/publicacao-3.jpg.asset.json";
 
 const posts = [
-  { image: first.url, url: "https://www.instagram.com/aguiadouradauniformes/reel/Dg0i8spTuuB/", date: "11 de dezembro de 2026", alt: "Capa do vídeo com camiseta personalizada cinza" },
-  { image: second.url, url: "https://www.instagram.com/aguiadouradauniformes/reel/Dgx5UZvR1aj/", date: "10 de dezembro de 2026", alt: "Capa do vídeo com modelo vestindo camiseta preta personalizada" },
-  { image: third.url, url: "https://www.instagram.com/aguiadouradauniformes/reel/DgvNYfhRygO/", date: "9 de dezembro de 2026", alt: "Capa do vídeo com camisa polo bordada" },
+  { image: "/images/publicacao-1.jpg", url: "https://www.instagram.com/aguiadouradauniformes/reel/Dg0i8spTuuB/", date: "11 de dezembro de 2026", alt: "Capa do vídeo com camiseta personalizada cinza" },
+  { image: "/images/publicacao-2.jpg", url: "https://www.instagram.com/aguiadouradauniformes/reel/Dgx5UZvR1aj/", date: "10 de dezembro de 2026", alt: "Capa do vídeo com modelo vestindo camiseta preta personalizada" },
+  { image: "/images/publicacao-3.jpg", url: "https://www.instagram.com/aguiadouradauniformes/reel/DgvNYfhRygO/", date: "9 de dezembro de 2026", alt: "Capa do vídeo com camisa polo bordada" },
 ];
 
 export function InstagramPreview() {

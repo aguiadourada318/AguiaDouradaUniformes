@@ -36,6 +36,7 @@ use the editor.
 - Display the supplied logo through a cropped original asset, not a recreated drawing; derive the favicon from its eagle to preserve brand fidelity.
 - Product catalogue (names, descriptions, photos, categories) lives in src/lib/catalog.ts and comes verbatim from the client's catalogue PDF; quote categories derive from it so the form always matches the catalogue.
 
-- Keep retouched lookbook images in a separate gallery asset collection, so catalogue source photos remain unchanged.
+- Serve site imagery from `public/images` with `/images/...` URLs so Vercel and other external deployments do not depend on Lovable's `/__l5e` routes.
+- Keep retouched lookbook images separate from catalogue source photos by using the `e-` filename prefix in `public/images`.
 - Use the shared RotatingBanner for independent gallery and review rotations; keep pause/manual controls and reduced-motion support so all content remains accessible without autoplay.
 - Keep InstagramPreview as a curated snapshot of verified public post covers with original post links; do not imply automatic feed synchronization without a connected service.

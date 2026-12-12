@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { expect, it } from "vitest";
 import { contact, openingHours, reviews } from "@/lib/company";
 it("informa os dois períodos de segunda a sexta", () => {
@@ -33,9 +34,10 @@ it("publica as nove avaliações escritas recuperadas do Google", () => {
     "Uitajuci dias da costa",
   ]);
 });
-it("usa uma foto pública e o comentário original em cada avaliação", () => {
+it("usa uma foto pública local e o comentário original em cada avaliação", () => {
   for (const review of reviews) {
-    expect(review.photo).toContain("/__l5e/assets-v1/");
+    expect(review.photo).toMatch(/^\/images\/[^/]+\.png$/);
+    expect(existsSync(`public${review.photo}`)).toBe(true);
     expect(review.text.length).toBeGreaterThan(0);
     expect(review.text).not.toContain("(Translated by Google)");
   }
@@ -43,7 +45,7 @@ it("usa uma foto pública e o comentário original em cada avaliação", () => {
 it("substitui Eloir pela avaliação mais recente de Romulo Conrado", () => {
   expect(reviews.some((review) => /eloir/i.test(review.name))).toBe(false);
   expect(reviews.find((review) => review.name === "Romulo Conrado")).toMatchObject({
-    photo: expect.stringContaining("/romulo-conrado.jpg"),
+    photo: "/images/romulo-conrado.png",
     text: "Foi muito atenciosos. Muito claros na negociação. Gostamos muuuiiito e futuramente faremos mais projetos com eles.",
   });
 });
