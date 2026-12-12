@@ -94,7 +94,7 @@ export const lookbook = [
   { image: galleryPhoto("modelo-polo-cinza"), alt: "Modelo vestindo camisa polo cinza" },
   { image: galleryPhoto("modelo-polo-preta"), alt: "Modelo vestindo camisa polo preta" },
   { image: galleryPhoto("modelo-regata-bermuda"), alt: "Modelo com regata e bermuda personalizadas" },
-  { image: galleryPhoto("modelo-camiseta-branca"), alt: "Modelo vestindo camiseta branca" },
+  { image: galleryPhoto("modelo-camiseta-branca-sem-fundo"), alt: "Modelo vestindo camiseta branca" },
   { image: galleryPhoto("modelo-regata-calca"), alt: "Modelo com regata e calça" },
   { image: galleryPhoto("modelo-regata-costas"), alt: "Regata com estampa personalizada nas costas" },
   { image: galleryPhoto("polo-piquet-modelo"), alt: "Camisa polo feminina preta" },
